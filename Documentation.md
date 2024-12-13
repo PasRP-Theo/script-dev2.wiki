@@ -102,27 +102,19 @@
 ## Outils Utilisés  
 1. **ChatGPT (OpenAI)**  
    - Utilisé pour générer des idées, structurer le code et résoudre des problèmes spécifiques liés à Python.  
-   - Aide à documenter le code avec des docstrings et à implémenter les concepts SMART en gestion d'inventaire.  
    - **Exemple** : La commande `search_product` a été optimisée avec ChatGPT pour inclure une recherche insensible à la casse.  
-
-2. **PyLint**  
-   - Utilisé pour analyser la qualité du code et s'assurer du respect des normes de codage.  
-   - A identifié les lignes trop longues, les exceptions générales et les importations non utilisées.  
-   - **Exemple** : Après correction des erreurs signalées, le score PyLint est passé à 10/10.  
 
 ---
 
 ## Ce qui a bien fonctionné  
-1. **Résolution rapide des problèmes** : ChatGPT a fourni des solutions élégantes pour la décomposition des lignes trop longues.  
-2. **Amélioration continue** : PyLint a détecté des problèmes mineurs et a aidé à maintenir un code propre.  
+1. **Résolution rapide des problèmes** : ChatGPT donne des informations précises a chaque fois qu'il fait quelques choses.  
 
 ---
 
 ## Ce qui n'a pas bien fonctionné  
-1. **Personnalisation de ChatGPT** : Bien que puissant, il a parfois fourni des solutions génériques nécessitant des ajustements manuels.  
-2. **Génération de texte** : ChatGPT a affirmé que j'avais utilisé Copilot, ce qui est incorrect.  
+**Personnalisation de ChatGPT** : Bien que puissant, il donne parfois des solutions assez générique ou qui ne convient pas a la demande.  
 
 ---
 
 ## Expérience Globale  
-L'utilisation combinée de ces outils a significativement réduit le temps de développement et a amélioré la qualité du programme. Cependant, il était essentiel de vérifier et de tester le code manuellement pour garantir une fonctionnalité optimale.  
+La combinaison de ces outils a fortement réduit le temps passé sur le script et a amélioré la qualité du script. Par contre, j'ai du vérifier que tout le code fonctionnait manuellement
