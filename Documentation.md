@@ -87,7 +87,7 @@
 # Rapport sur l'Utilisation des Outils IA
 
 ## Outils Utilisés  
-**ChatGPT **  
+ChatGPT 
    - Utilisé pour générer des idées, structurer le code et résoudre des problèmes spécifiques liés à Python.  
    - **Exemple** : La commande `search_product` a été optimisée avec ChatGPT pour inclure une recherche insensible à la casse.  
    - Texte : mise en structure des textes
