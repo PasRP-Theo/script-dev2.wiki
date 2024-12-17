@@ -106,3 +106,9 @@ Les Smart : chatGPT donne des smarts complete et précise
 
 ## Expérience Globale  
 La combinaison de ces outils a fortement réduit le temps passé sur le script et a amélioré la qualité du script. Par contre, j'ai du vérifier que tout le code fonctionnait manuellement
+
+
+## Linter
+Lors de la validation du programme, j'ai utilisé PyLint sans changer sa configuration. Sa configuration ne respecte pas toutes les règles de la PEP8. 
+J'ai également changer des options dans mon IDE (PyCharm) pour avoir plus de 'warnings' si le code ne respecte pas certaines règles et bonnes pratiques.
+![Uploading image.png…]()
