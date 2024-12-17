@@ -111,4 +111,4 @@ La combinaison de ces outils a fortement réduit le temps passé sur le script e
 ## Linter
 Lors de la validation du programme, j'ai utilisé PyLint sans changer sa configuration. Sa configuration ne respecte pas toutes les règles de la PEP8. 
 J'ai également changer des options dans mon IDE (PyCharm) pour avoir plus de 'warnings' si le code ne respecte pas certaines règles et bonnes pratiques.
-![Uploading image.png…]()
+![image](https://github.com/user-attachments/assets/7b65f4b0-35b6-47f2-a296-f3020daf029d)
