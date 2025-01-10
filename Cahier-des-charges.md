@@ -8,3 +8,6 @@ Elle souhaite :
 - Recherchez rapidement des informations (par produit, catégorie, prix, etc.).
 - Générer un rapport récapitulatif exportable.
 - Votre mission est de développer une solution (en ligne de commande uniquement) qui répond à ces besoins.
+
+
+# Fonctionnalitées Smart
