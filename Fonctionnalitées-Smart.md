@@ -1,4 +1,4 @@
-# Fonctionnalitées Smart par l'ia
+# Fonctionnalitées Smart
 
 ## 1. Commande `load_csv_files`  
 - **Spécifique** : Charge tous les fichiers CSV d’un répertoire et les combine en une seule base de données.  
