@@ -3,6 +3,84 @@
 ## Proposé par moi
 Voici un exemple de gestionnaire d'inventaire interactif et basé sur des fichiers CSV, avec un comportement adapté à vos besoins. Il inclut des fonctionnalités de consolidation, recherche, et génération de rapports, tout en respectant les spécifications mentionnées (gestion des erreurs, utilisation de @property, CLI). Le script inclut aussi une logique d'importation des fichiers et une interface utilisateur simple. Si vous avez besoin d'ajouter ou d'adapter des fonctionnalités spécifiques, je suis à votre disposition !
 
+Voici une version formatée pour un fichier README.md dans un dépôt GitHub, suivant une structure de type wiki pour documenter les commandes de votre script :
+
+```markdown
+# Gestionnaire d'Inventaire - Documentation
+
+## Introduction
+Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il inclut des fonctionnalités telles que le chargement de fichiers, la recherche de produits, le filtrage, et la génération de rapports. Toutes les actions sont accessibles via une interface en ligne de commande (CLI).
+
+---
+
+## Commandes Disponibles
+
+### 1. `load_csv_files`
+- **Description** : Charge tous les fichiers CSV d’un répertoire et les combine en une seule base de données.
+- **Arguments** : 
+  - `<chemin_du_dossier>` : Chemin vers le répertoire contenant les fichiers CSV.
+- **Fonctionnement** :
+  - Valide les fichiers CSV pour s’assurer qu’ils contiennent les colonnes requises.
+  - Combine les fichiers valides en un DataFrame unique.
+- **Exemple** : 
+  ```bash
+  charger /chemin/vers/repertoire
+  ```
+- **Retour** : Nombre de fichiers valides chargés ou erreurs rencontrées.
+
+---
+
+### 2. `show_menu`
+- **Description** : Affiche un menu qui permet de naviguer entre les fonctionnalités disponibles.
+- **Arguments** : Aucun.
+- **Fonctionnement** :
+  - Liste les commandes disponibles et leur description.
+- **Exemple** :
+  ```bash
+  aide
+  ```
+
+---
+
+### 3. `search_product`
+- **Description** : Rechercher un produit dans l’inventaire par son nom.
+- **Arguments** : 
+  - `<nom_du_produit>` : Terme à rechercher dans la colonne `nom du produit`.
+- **Fonctionnement** :
+  - Insensible à la casse.
+  - Retourne toutes les lignes correspondant au terme de recherche.
+- **Exemple** :
+  ```bash
+  rechercher "chaise"
+  ```
+- **Retour** : Résultats correspondants ou message d’erreur si aucun produit n'est trouvé.
+
+---
+
+### 4. `filter_by_category`
+- **Description** : Filtre les données par une catégorie spécifique.
+- **Arguments** : 
+  - `<catégorie>` : Catégorie à filtrer.
+- **Fonctionnement** :
+  - Retourne toutes les lignes correspondant à la catégorie donnée.
+- **Exemple** :
+  ```bash
+  filter_by_category "meubles"
+  ```
+
+---
+
+### 5. `filter_by_price`
+- **Description** : Filtre les données par une plage de prix.
+- **Arguments** : 
+  - `<min_prix>` : Limite inférieure du prix.
+  - `<max_prix>` : Limite supérieure du prix.
+- **Fonctionnement** :
+  - Retourne toutes les lignes correspondant à la plage de prix spécifiée.
+- **Exemple** :
+  ```bash
+  filter_by_price 50 
+
 ## Demande a l'ia
 "Fais moi des fonctionnalitées Smart sur base de ce script"
 
@@ -53,40 +131,6 @@ Voici un exemple de gestionnaire d'inventaire interactif et basé sur des fichie
 - **Mesurable** : Le programme se termine sans erreur.  
 - **Atteignable** : Simplement en saisissant un choix.  
 - **Pertinent** : Permet de sortir de l’application sans perdre les données.    
-
----
-
-# Caractéristiques SMART du Programme
-
-## 1. Chargement des Données  
-- **Spécifique** : Charger des fichiers CSV d'un répertoire en une base de données unifiée.  
-- **Mesurable** : Tous les fichiers CSV sont combinés sans erreurs en un DataFrame unique.  
-- **Atteignable** : L'utilisateur spécifie le chemin du répertoire contenant les fichiers.  
-- **Pertinent** : Centralisation des données pour une gestion plus facile.  
-
-## 2. Recherche en Inventaire  
-- **Spécifique** : Rechercher un produit ou une catégorie via une condition `colonne=valeur`.  
-- **Mesurable** : Retourne toutes les entrées correspondantes.  
-- **Atteignable** : Fonctionne sur n'importe quelle colonne existante dans le DataFrame.  
-- **Pertinent** : Permet une recherche rapide et précise d’informations spécifiques.    
-
-## 3. Résumé et Reporting  
-- **Spécifique** : Générer un résumé des quantités totales et des prix moyens par catégorie.  
-- **Mesurable** : Crée un rapport exporté en CSV.  
-- **Atteignable** : L'utilisateur spécifie le chemin pour enregistrer le rapport.  
-- **Pertinent** : Permet l'analyse du stock par catégorie pour une prise de décision éclairée.  
-
-## 4. Affichage des Données  
-- **Spécifique** : Afficher les premières lignes du DataFrame consolidé.  
-- **Mesurable** : L'utilisateur peut spécifier combien de lignes à afficher.  
-- **Atteignable** : Fonctionne même avec de gros volumes de données.  
-- **Pertinent** : Offre un aperçu rapide pour validation ou inspection.    
-
-## 5. Système Interactif (CLI)  
-- **Spécifique** : Interface en ligne de commande interactive pour exécuter diverses fonctionnalités.  
-- **Mesurable** : Toutes les commandes sont documentées et conviviales.  
-- **Atteignable** : Construit avec une structure modulaire permettant l'ajout facile de nouvelles fonctionnalités.  
-- **Pertinent** : Simplifie l'utilisation pour les utilisateurs techniques et non techniques.  
 
 ---
 
