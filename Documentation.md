@@ -1,5 +1,8 @@
 # Fonctionnalitées Smart
 
+## Demande a l'ia
+"Fais moi des fonctionnalitées Smart sur base de ce script"
+
 ## 1. Commande `load_csv_files`  
 - **Spécifique** : Charge tous les fichiers CSV d’un répertoire et les combine en une seule base de données.  
 - **Mesurable** : Vérifie que les fichiers sont valides et les combine en un DataFrame sans erreurs.  
