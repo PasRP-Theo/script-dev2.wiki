@@ -40,12 +40,12 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 ---
 
 ### 3. `search_product`
-- **Description** : Rechercher un produit dans l’inventaire par son nom.
+- **Description** : Rechercher un produit dans l’inventaire a l'aide de son nom.
 - **Arguments** : 
   - `<nom_du_produit>` : Terme à rechercher dans la colonne `nom du produit`.
 - **Fonctionnement** :
-  - Insensible à la casse.
-  - Retourne toutes les lignes correspondant au terme de recherche.
+  - N'est pas sensible à la casse.
+  - Retourne toutes les lignes correspondant a la de recherche.
 - **Exemple** :
   ```bash
   rechercher "chaise"
@@ -55,11 +55,11 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 ---
 
 ### 4. `filter_by_category`
-- **Description** : Filtre les données par une catégorie spécifique.
+- **Description** : Filtre les données par une catégorie.
 - **Arguments** : 
   - `<catégorie>` : Catégorie à filtrer.
 - **Fonctionnement** :
-  - Retourne toutes les lignes correspondant à la catégorie donnée.
+  - Retourne toutes les lignes correspondant à la catégorie.
 - **Exemple** :
   ```bash
   filter_by_category "meubles"
@@ -70,10 +70,10 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 ### 5. `filter_by_price`
 - **Description** : Filtre les données par une plage de prix.
 - **Arguments** : 
-  - `<min_prix>` : Limite inférieure du prix.
-  - `<max_prix>` : Limite supérieure du prix.
+  - `<min_prix>` : Limite min du prix.
+  - `<max_prix>` : Limite max du prix.
 - **Fonctionnement** :
-  - Retourne toutes les lignes correspondant à la plage de prix spécifiée.
+  - Retourne toutes les lignes correspondant à la plage de prix indiqué.
 - **Exemple** :
   ```bash
   filter_by_price 50 
