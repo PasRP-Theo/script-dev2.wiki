@@ -26,12 +26,12 @@ La combinaison de ces outils a fortement réduit le temps passé sur le script e
 
 ## Créer une interface en ligne de commande
 
-Le script utilise `argparse.ArgumentParser` pour définir et décrire les arguments possibles (`--load`, `--search`, `--summary`, `--show`).
+Le script utilise `argparse.ArgumentParser` pour définir et décrire les arguments possibles (`--charger`, `--chercher`, `--afficher`, `--aide`).
 Chaque argument correspond à une commande ou une fonctionnalité du gestionnaire d'inventaire.
 
 ## Faciliter l'accès direct aux fonctionnalités
 
-Par exemple, avec `--load`, l'utilisateur peut charger des fichiers CSV directement depuis le terminal, sans entrer dans le mode interactif.
+Par exemple, avec `--charger`, l'utilisateur peut charger des fichiers CSV directement depuis le terminal, sans entrer dans le mode interactif.
 
 ## Analyse et gestion des entrées utilisateur
 
@@ -40,43 +40,43 @@ Par exemple, avec `--load`, l'utilisateur peut charger des fichiers CSV directem
 ### Exemple d'utilisation dans un terminal
 
 ```bash
-python script.py --load "/chemin/vers/dossier"
+python script.py --charger "/chemin/vers/dossier"
 ```
 
-Cela déclenche l'exécution de la méthode `do_load` avec le dossier spécifié.
+Cela déclenche l'exécution de la méthode `do_charger` avec le dossier spécifié.
 
 ## Déterminer si l'utilisateur veut l'interactivité ou non
 
-Si aucun argument n'est fourni, le script démarre en mode interactif (`manager.cmdloop()`).
+Si aucun argument n'est fourni, le script démarre en mode interactif.
 
 Cela est déterminé par la condition :
 
 ```python
-if not any(vars(args).values()):
-    manager.cmdloop()
+    if not any(vars(args).values()):
+        manager.cmdloop()
 ```
 
 ## Arguments définis dans ce script
 
-### `--load`
+### `--charger`
 
 - Permet de charger des fichiers CSV à partir d'un dossier.
-- Lié à la méthode `do_load`.
+- Lié à la méthode `do_charger`.
 
-### `--search`
+### `--chercher`
 
-- Effectue une recherche dans la base de données (par exemple, `--search category=electronics`).
-- Lié à la méthode `do_search`.
+- Effectue une recherche dans la base de données (par exemple, `--chercher nom `).
+- Lié à la méthode `do_chercher`.
 
-### `--summary`
+### `--rapport`
 
 - Génère un rapport de synthèse et le sauvegarde dans un fichier.
-- Lié à la méthode `do_summary`.
+- Lié à la méthode `do_rapport`.
 
-### `--show`
+### `--afficher`
 
 - Affiche les premières lignes de la base de données consolidée.
-- Lié à la méthode `do_show`.
+- Lié à la méthode `do_afficher`.
 
 ---
 
