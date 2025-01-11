@@ -13,23 +13,23 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 ## Commandes Disponibles
 
 ### 1. `load_csv_files`
-- **Description** : Charge tous les fichiers CSV d’un répertoire et les combine en une seule base de données.
+- **Description** : Charge tous les fichiers CSV d’un répertoire.
 - **Arguments** : 
   - `<chemin_du_dossier>` : Chemin vers le répertoire contenant les fichiers CSV.
 - **Fonctionnement** :
-  - Valide les fichiers CSV pour s’assurer qu’ils contiennent les colonnes requises.
+  - Valide les fichiers CSV pour s’assurer qu’ils sont au format requis.
   - Combine les fichiers valides en un DataFrame unique.
 - **Exemple** : 
   ```bash
-  charger /chemin/vers/repertoire
+  charger /chemin du script
   ```
-- **Retour** : Nombre de fichiers valides chargés ou erreurs rencontrées.
+- **Retour** : Nombre de fichiers valides chargés ou affichage d'erreurs.
 
 ---
 
 ### 2. `show_menu`
 - **Description** : Affiche un menu qui permet de naviguer entre les fonctionnalités disponibles.
-- **Arguments** : Aucun.
+- **Arguments** : 
 - **Fonctionnement** :
   - Liste les commandes disponibles et leur description.
 - **Exemple** :
@@ -50,7 +50,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
   ```bash
   rechercher "chaise"
   ```
-- **Retour** : Résultats correspondants ou message d’erreur si aucun produit n'est trouvé.
+- **Retour** : Résultats correspondants ou affichage d’erreur si aucun produit n'est trouvé.
 
 ---
 
