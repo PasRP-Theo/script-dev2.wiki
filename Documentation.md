@@ -3,9 +3,6 @@
 ## Proposé par moi
 Voici un exemple de gestionnaire d'inventaire interactif et basé sur des fichiers CSV, avec un comportement adapté à vos besoins. Il inclut des fonctionnalités de consolidation, recherche, et génération de rapports, tout en respectant les spécifications mentionnées (gestion des erreurs, utilisation de @property, CLI). Le script inclut aussi une logique d'importation des fichiers et une interface utilisateur simple. Si vous avez besoin d'ajouter ou d'adapter des fonctionnalités spécifiques, je suis à votre disposition !
 
-Voici une version formatée pour un fichier README.md dans un dépôt GitHub, suivant une structure de type wiki pour documenter les commandes de votre script :
-
-```markdown
 # Gestionnaire d'Inventaire - Documentation
 
 ## Introduction
