@@ -12,7 +12,7 @@ Elle souhaite :
 
 # Fonctionnalitées Smart
 
-## Proposé par moi
+## (Proposé par moi)
 
 ## Introduction
 Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il inclut des fonctionnalités telles que le chargement de fichiers, la recherche de produits, le filtrage, et la génération de rapports. Toutes les actions sont accessibles via une interface en ligne de commande (CLI).
