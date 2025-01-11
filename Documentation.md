@@ -1,4 +1,4 @@
-# Caractéristiques du Programme
+# Fonctionnalitées Smart par l'ia
 
 ## 1. Commande `load_csv_files`  
 - **Spécifique** : Charge tous les fichiers CSV d’un répertoire et les combine en une seule base de données.  
