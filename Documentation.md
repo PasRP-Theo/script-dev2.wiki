@@ -94,8 +94,8 @@ ChatGPT
 ---
 
 ## Ce qui a bien fonctionné  
-Résolution rapide des problèmes: ChatGPT donne des informations précises a chaque fois qu'il fait quelques choses.
-Les Smart : chatGPT donne des smarts complete et précise  
+- Résolution rapide des problèmes: ChatGPT donne des informations précises a chaque fois qu'il fait quelques choses.
+- Les Smart : chatGPT donne des smarts complete et précise  
 
 ---
 
