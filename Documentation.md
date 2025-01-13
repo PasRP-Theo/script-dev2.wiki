@@ -14,7 +14,7 @@ ChatGPT
 ---
 
 ## Ce qui n'a pas bien fonctionné  
-**Personnalisation de ChatGPT** : Bien que puissant, il donne parfois des solutions assez générique ou qui ne convient pas a la demande.  
+**Personnalisation de ChatGPT** : Bien que puissant, il donne parfois des solutions assez générique, qui ne convient pas a la demande ou parfois il ne comprend pas la demande.  
 
 ---
 
