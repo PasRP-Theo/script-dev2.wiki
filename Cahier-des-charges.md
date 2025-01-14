@@ -71,7 +71,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
   - Retourne toutes les lignes correspondant à la catégorie.
 - **Exemple** :
   ```bash
-  filter_by_category "meubles"
+  chercher_categorie alimentaire
   ```
 
 ---
@@ -85,7 +85,18 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
   - Retourne toutes les lignes correspondant à la plage de prix indiqué.
 - **Exemple** :
   ```bash
-  filter_by_price 50 
+  chercher_ptix 50 100 
+
+### 5. `filter_by_quantite`
+- **Description** : Filtre les données par une plage de quantitées.
+- **Arguments** : 
+  - `<min_prix>` : Limite min du prix.
+  - `<max_prix>` : Limite max du prix.
+- **Fonctionnement** :
+  - Retourne toutes les lignes correspondant à la plage de prix indiqué.
+- **Exemple** :
+  ```bash
+  chercher_quantite 5 
 
 ## Demande a l'ia
 "Fais moi des fonctionnalitées Smart sur base de ce script"
