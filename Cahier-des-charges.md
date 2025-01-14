@@ -57,7 +57,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
   - Retourne toutes les lignes correspondant a la de recherche.
 - **Exemple** :
   ```bash
-  rechercher "chaise"
+  chercher "chaise"
   ```
 - **Retour** : Résultats correspondants ou affichage d’erreur si aucun produit n'est trouvé.
 
