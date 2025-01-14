@@ -21,7 +21,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 
 ## Commandes Disponibles
 
-### 1. `load_csv_files`
+### 1. `do_charger`
 - **Description** : Charge tous les fichiers CSV d’un répertoire.
 - **Arguments** : 
   - `<chemin_du_dossier>` : Chemin vers le répertoire contenant les fichiers CSV.
@@ -36,7 +36,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 
 ---
 
-### 2. `show_menu`
+### 2. `do_afficher`
 - **Description** : Affiche un menu qui permet de naviguer entre les fonctionnalités disponibles.
 - **Arguments** : 
 - **Fonctionnement** :
@@ -48,7 +48,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 
 ---
 
-### 3. `search_product`
+### 3. `do_chercher`
 - **Description** : Rechercher un produit dans l’inventaire a l'aide de son nom.
 - **Arguments** : 
   - `<nom_du_produit>` : Terme à rechercher dans la colonne `nom du produit`.
@@ -63,7 +63,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 
 ---
 
-### 4. `filter_by_category`
+### 4. `do_chercher_prix`
 - **Description** : Filtre les données par une catégorie.
 - **Arguments** : 
   - `<catégorie>` : Catégorie à filtrer.
@@ -76,7 +76,7 @@ Ce script Python permet de gérer un inventaire à partir de fichiers CSV. Il in
 
 ---
 
-### 5. `filter_by_price`
+### 5. `do_chercher_quantite`
 - **Description** : Filtre les données par une plage de prix.
 - **Arguments** : 
   - `<min_prix>` : Limite min du prix.
