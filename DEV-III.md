@@ -291,7 +291,6 @@ Les qualités d’une bonne expérience utilisateur :
 
 Permet de modifier le style pour l’impression :
 
-```css
 @media print {
   body {
     background: white;
@@ -305,7 +304,7 @@ Permet de modifier le style pour l’impression :
 
 Permettent d’adapter le style d’un site selon la taille de l’écran (responsive design) :
 
-```css
+
 @media (max-width: 768px) {
   .menu {
     display: none;
