@@ -696,3 +696,42 @@ Voici un résumé des concepts clés de cette présentation sur les mesures de s
    * Contrôles d'accès aux ressources via `.htaccess`, restreindre l'accès aux dossiers, forcer la redirection HTTP vers HTTPS, et appliquer des principes de contrôle d'accès basés sur des rôles (RBAC, ABAC).
 
 Enfin, il est important d'appliquer ces mesures de sécurité dans tous les projets web pour garantir la protection des utilisateurs et des données.
+Le cours sur l'optimisation des performances web aborde plusieurs stratégies techniques pour améliorer la vitesse de chargement des sites et ainsi l'expérience utilisateur. Voici un résumé des principaux concepts :
+
+1. **Intérêt de l'optimisation** :
+
+   * Elle est cruciale pour le SEO, l'expérience utilisateur, l'économie de ressources et la réduction du taux de rebond (Bounce Rate).
+
+2. **Minification** :
+
+   * Consiste à supprimer les espaces, commentaires et autres caractères inutiles dans les fichiers pour réduire leur taille.
+
+3. **Hébergement** :
+
+   * La performance dépend du type de stockage (SSD recommandé), de la RAM et de la bande passante fournie par le serveur.
+
+4. **Images** :
+
+   * Il est important d'optimiser la taille, la qualité et le format des images (JPEG, PNG, GIF, WebP) pour améliorer le temps de chargement. Utiliser le *lazy loading* pour charger les images uniquement lorsque l'utilisateur en a besoin.
+
+5. **Asynchrone et Scripts** :
+
+   * Charger certaines ressources de manière asynchrone pour ne pas ralentir le rendu initial de la page.
+
+6. **Compression Gzip** :
+
+   * Cette technique permet de compresser des fichiers comme HTML, CSS et JavaScript jusqu'à 90% pour réduire le poids des fichiers et accélérer les transferts.
+
+7. **Pre-fectching, Pre-loading, Pre-rendering** :
+
+   * Ces techniques permettent de précharger ou de pré-rendre des ressources pour améliorer la vitesse de réponse du site. Cela inclut la pré-résolution des DNS ou le pré-chargement de fichiers CSS et autres ressources.
+
+8. **KPI (Key Performance Indicators)** :
+
+   * Des mesures comme le taux de rebond, le First Byte, le First Contentful Paint, et d'autres indicateurs clés permettent de mesurer l'efficacité des optimisations.
+
+9. **Outils** :
+
+   * Plusieurs outils de test de performance sont mentionnés : Google PageSpeed Insights, Webpagetest, Locust.io (pour tester la charge) et Request Map Generator pour visualiser les requêtes d'une page.
+
+En conclusion, l'optimisation des performances web ne se limite pas à quelques techniques mais englobe une série de stratégies qui peuvent avoir un impact significatif sur la rapidité du site, l'expérience utilisateur et l'empreinte carbone numérique.
