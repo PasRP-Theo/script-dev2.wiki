@@ -645,3 +645,19 @@ Voici un résumé structuré du contenu des diapositives concernant GitHub Actio
 
 ---
 
+Voici un résumé des concepts clés abordés :
+
+1. **Authentification HTTP Basic** : Un mécanisme simple d'authentification via un nom d'utilisateur et un mot de passe encodé en Base64. Peu sécurisé, à utiliser uniquement avec HTTPS.
+
+2. **Authentification HTTP Digest** : Plus sécurisé que Basic, utilise des hachages pour transmettre les informations d'identification, ce qui empêche l'envoi de mots de passe en clair.
+
+3. **Authentification basée sur les sessions** : Couramment utilisée dans les applications web pour maintenir l'état de l'utilisateur via un identifiant de session.
+
+4. **Authentification basée sur les jetons** : Souvent utilisée pour les API et applications modernes (comme les SPA). Les jetons (comme JWT) sont envoyés avec chaque requête et permettent une authentification stateless.
+
+5. **JWT (JSON Web Token)** : Un standard pour l'authentification basé sur des tokens contenant des informations (encodées en Base64 URL-safe). Ils comprennent un en-tête, un payload et une signature.
+
+6. **OAuth et OpenID Connect** : OAuth gère l'autorisation, tandis qu'OpenID Connect ajoute la gestion de l'identité. Ces protocoles sont souvent utilisés ensemble pour des systèmes sécurisés d'authentification et d'autorisation.
+
+7. **Jeton Opaque** : Un type de jeton dont le contenu est inintelligible pour le client, et les données sont stockées côté serveur.
+
