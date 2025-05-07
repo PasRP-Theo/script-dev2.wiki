@@ -233,25 +233,25 @@ La documentation permet aux développeurs de comprendre comment utiliser l’API
 
 ## 🔹 UX vs UI
 
-- **UX (User Experience)** : L’expérience globale vécue par un utilisateur lors de l’utilisation d’un produit ou service.
-- **UI (User Interface)** : L’aspect visuel et interactif de l’interface (boutons, couleurs, typographie, etc.).
+- **UX (User Experience)** : L’expérience vécue par l’utilisateur lors de l’utilisation d’un produit ou service.
+- **UI (User Interface)** : L’interface graphique avec laquelle l’utilisateur interagit (boutons, menus, couleurs…).
 
 ---
 
 ## 🔹 Principes fondamentaux de l’UX
 
-- Comprendre les besoins des utilisateurs
-- Créer des parcours fluides et intuitifs
-- Tester et itérer en fonction des retours utilisateurs
-- Penser accessibilité, clarté et efficacité
+- Comprendre les besoins utilisateurs
+- Créer des parcours intuitifs et accessibles
+- Réduire la friction et les efforts cognitifs
+- Tester et itérer régulièrement
 
 ---
 
 ## 🔹 Heuristiques de Nielsen
 
-10 règles d’utilisabilité comme :
+10 règles pour améliorer l’utilisabilité, dont :
 - Visibilité de l’état du système
-- Contrôle utilisateur et liberté
+- Liberté et contrôle utilisateur
 - Cohérence et standards
 - Prévention des erreurs
 - Reconnaissance plutôt que mémorisation
@@ -260,74 +260,86 @@ La documentation permet aux développeurs de comprendre comment utiliser l’API
 
 ## 🔹 Loi de Hick
 
-Plus il y a de choix, plus l'utilisateur met de temps à décider.  
-👉 Réduire le nombre d'options améliore la rapidité de décision.
+Plus il y a d’options, plus la prise de décision est lente.  
+**➡️ Moins d’options = navigation plus rapide.**
 
 ---
 
-## 🔹 UX Honeycomb (de Peter Morville)
+## 🔹 UX Honeycomb (de Morville)
 
-6 qualités d’une bonne expérience utilisateur :
-- **Useful**
-- **Usable**
-- **Desirable**
-- **Findable**
-- **Accessible**
-- **Credible**
+Les qualités d’une bonne expérience utilisateur :
+- **Useful** (utile)
+- **Usable** (utilisable)
+- **Desirable** (désirable)
+- **Findable** (facile à trouver)
+- **Accessible** (accessible à tous)
+- **Credible** (crédible)
 
 ---
 
 ## 🔹 Principes fondamentaux de l’UI
 
 - Hiérarchie visuelle
-- Alignement et espacement
 - Contraste
-- Cohérence des éléments
+- Alignement
+- Cohérence
 - Feedback visuel (hover, clic…)
 
 ---
 
 ## 🔹 @media print
 
-Permet d’adapter le style d’une page web pour l’impression :
+Permet de modifier le style pour l’impression :
+
 ```css
 @media print {
   body {
-    color: black;
     background: white;
+    color: black;
   }
 }
-🔹 @media queries
-Permettent d’adapter le design à différents écrans :
 
-css
-Copier
-Modifier
+---
+
+## 🔹 @media queries
+
+Permettent d’adapter le style d’un site selon la taille de l’écran (responsive design) :
+
+```css
 @media (max-width: 768px) {
   .menu {
     display: none;
   }
 }
-🔹 CRAP (Design)
-Acronyme pour de bonnes pratiques de design :
 
-Contrast
+---
 
-Repetition
+## 🔹 CRAP (Design)
 
-Alignment
+Acronyme pour 4 grands principes fondamentaux du design visuel :
 
-Proximity
+- **Contrast** : Distinguer les éléments importants  
+- **Repetition** : Réutiliser les mêmes éléments pour la cohérence  
+- **Alignment** : Bien aligner les éléments pour une lecture claire  
+- **Proximity** : Regrouper les éléments liés ensemble  
 
-🔹 Outils de prototypage
-Figma
+---
 
-Adobe XD
-Utilisés pour créer des maquettes interactives avant le développement.
+## 🔹 Outils de prototypage
 
-🔹 Décomposer une maquette en composants
-Identifier les éléments récurrents (boutons, cartes, en-têtes…)
+Outils couramment utilisés pour créer des maquettes et prototypes interactifs :
 
-Isoler chaque composant avec ses propres styles/fonctionnalités
+- **Figma**
+- **Adobe XD**
 
-Favoriser la réutilisabilité (approche “design system”)
+---
+
+## 🔹 Décomposer une maquette en composants
+
+Étapes pour transformer une maquette en composants réutilisables :
+
+- Identifier les éléments récurrents (ex : boutons, cartes, en-têtes…)
+- Isoler chaque composant avec ses propres styles et fonctionnalités
+- Structurer l’interface selon une approche **design system** pour assurer la cohérence globale
+
+---
