@@ -661,3 +661,38 @@ Voici un résumé des concepts clés abordés :
 
 7. **Jeton Opaque** : Un type de jeton dont le contenu est inintelligible pour le client, et les données sont stockées côté serveur.
 
+Voici un résumé des concepts clés de cette présentation sur les mesures de sécurité en développement informatique :
+
+1. **Injections SQL :**
+
+   * Les attaques par injection SQL visent à manipuler des requêtes SQL via des entrées utilisateur pour accéder à des données non autorisées.
+   * Pour se protéger, il faut utiliser des requêtes paramétrées et valider les entrées côté frontend.
+
+2. **Renforcement de la sécurité des sessions :**
+
+   * La protection des informations sensibles repose sur des cookies sécurisés :
+
+     * **HttpOnly** : Empêche l'accès aux cookies via JavaScript.
+     * **Secure** : Assure que les cookies sont envoyés uniquement sur HTTPS.
+     * **SameSite** : Contrôle l'envoi des cookies lors de requêtes inter-sites pour prévenir les attaques CSRF.
+
+3. **Cross-Site Scripting (XSS) :**
+
+   * Les attaquants injectent des scripts JavaScript malveillants pour voler des informations.
+   * Trois types :
+
+     * **Reflected XSS** : Script exécuté immédiatement via une URL manipulée.
+     * **Stored XSS** : Le script malveillant est stocké sur le serveur et exécuté plus tard.
+     * **DOM-based XSS** : Exploite les manipulations du DOM dans le navigateur.
+   * La protection passe par la validation, l'échappement des entrées et l'utilisation de méthodes sécurisées pour manipuler le DOM.
+
+4. **Cross-Site Request Forgery (CSRF) :**
+
+   * Une attaque où un utilisateur authentifié est forcé d'exécuter des actions non désirées sur une application.
+   * La protection inclut l'utilisation de tokens anti-CSRF, la vérification des en-têtes "Referer" et "Origin", et l'utilisation de l'attribut **SameSite** pour les cookies.
+
+5. **Autres bonnes pratiques de sécurité :**
+
+   * Contrôles d'accès aux ressources via `.htaccess`, restreindre l'accès aux dossiers, forcer la redirection HTTP vers HTTPS, et appliquer des principes de contrôle d'accès basés sur des rôles (RBAC, ABAC).
+
+Enfin, il est important d'appliquer ces mesures de sécurité dans tous les projets web pour garantir la protection des utilisateurs et des données.
