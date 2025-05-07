@@ -99,3 +99,62 @@ Une **stack** est un ensemble de technologies utilisées ensemble pour développ
 
 ---
 
+# Résumé - Bases de données
+
+## 🔹 Opérations CRUD
+
+Les opérations de base sur les données sont regroupées sous l’acronyme **CRUD** :
+- **C**reate : Ajouter une donnée
+- **R**ead : Lire une donnée
+- **U**pdate : Modifier une donnée
+- **D**elete : Supprimer une donnée
+
+---
+
+## 🔹 Schéma Entité-Association
+
+Un **schéma Entité-Association (E-A)** est un modèle conceptuel qui permet de représenter les entités (objets) d’un système et leurs relations.  
+Utilisé pour concevoir une base de données relationnelle avant sa mise en œuvre.
+
+---
+
+## 🔹 SGBD relationnels
+
+Les **Systèmes de Gestion de Base de Données relationnels (SGBDR)** utilisent des **tables** avec des **relations** (liens entre données).  
+**Exemples :** MySQL, PostgreSQL, SQLite, Oracle.
+
+---
+
+## 🔹 NoSQL et scalabilité
+
+Les bases **NoSQL** sont conçues pour gérer de grands volumes de données, souvent non structurées ou semi-structurées.  
+Caractéristiques :
+- Pas de schéma strict
+- Scalabilité horizontale (ajout de serveurs)
+- Performances élevées pour des cas spécifiques
+
+---
+
+## 🔹 Types de SGBD NoSQL
+
+- **Clé-valeur** (ex : Redis)
+- **Colonnes** (ex : Cassandra)
+- **Documents** (ex : MongoDB)
+- **Graphes** (ex : Neo4j)
+
+---
+
+## 🔹 ORM et ODM
+
+- **ORM** (Object-Relational Mapping) : Outil qui fait le lien entre une base relationnelle et des objets dans le code (ex : Sequelize avec Node.js & PostgreSQL).
+- **ODM** (Object-Document Mapping) : Similaire à l’ORM, mais pour les bases NoSQL (ex : Mongoose avec MongoDB).
+
+---
+
+## 🔹 Migrations (Base de données)
+
+Les **migrations** sont des scripts permettant de versionner et de gérer les modifications de structure de la base de données dans le temps (création/modification de tables, colonnes, etc.).  
+Elles assurent la synchronisation entre le code et la base de données.
+
+---
+
