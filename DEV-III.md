@@ -439,3 +439,128 @@ La **couverture de code** mesure la part du code qui est exécutée par les test
 👉 Plus le pourcentage est élevé, plus les tests couvrent le projet, mais cela ne garantit pas une qualité suffisante.
 
 ---
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Voici un <strong>résumé clair et synthétique</strong> de la partie <strong>"Processus de déploiement"</strong> :</p>
+<hr>
+<h3>🛠️ <strong>Le processus de déploiement</strong></h3>
+<ul>
+<li>
+<p>Mise à disposition d’une application sur un <strong>serveur</strong> pour qu’elle soit <strong>accessible aux utilisateurs</strong> (via navigateur, mobile…).</p>
+</li>
+<li>
+<p>Se fait en plusieurs étapes : développement → tests → packaging → staging → production.</p>
+</li>
+</ul>
+<hr>
+<h3>🌍 <strong>Les environnements</strong></h3>
+<ol>
+<li>
+<p><strong>Développement &amp; test</strong> : pour les développeurs, base de données limitée.</p>
+</li>
+<li>
+<p><strong>Acceptance</strong> : version stable pour que les analystes/client testent.</p>
+</li>
+<li>
+<p><strong>Simulation (Staging)</strong> : copie presque exacte de la production.</p>
+</li>
+<li>
+<p><strong>Production</strong> : version finale, à manipuler avec prudence.</p>
+</li>
+</ol>
+<hr>
+<h3>🚀 <strong>Stratégies de déploiement</strong></h3>
+<ul>
+<li>
+<p><strong>Même serveur</strong> : Frontend + API ensemble → simple, mais limité.</p>
+</li>
+<li>
+<p><strong>Serveurs séparés</strong> : meilleure performance et scalabilité, mais complexité CORS.</p>
+</li>
+<li>
+<p><strong>Cloud</strong> : AWS, Azure, GCP → scalable, sécurisé, nécessite compétences.</p>
+</li>
+<li>
+<p><strong>Conteneurisation</strong> : via <strong>Docker</strong> ou <strong>Kubernetes</strong> → portabilité et cohérence.</p>
+</li>
+</ul>
+<hr>
+<h3>🖥️ <strong>Types de serveurs</strong></h3>
+
+Critère | Dédié | Partagé | VPS | Cloud
+-- | -- | -- | -- | --
+Ressources | Exclusives | Partagées | Virtualisées | Élastiques
+Contrôle | Total | Limité | Élevé | Variable
+Sécurité | Très bonne | Moyenne | Bonne | Élevée (dépend du provider)
+Coût | Élevé | Faible | Moyen | Variable selon usage
+Scalabilité | Limitée | Faible | Flexible | Excellente
+
+
+<hr>
+<h3>🔐 <strong>Variables d’environnement</strong></h3>
+<ul>
+<li>
+<p>Stockent des <strong>informations sensibles</strong> : mots de passe, clés API, etc.</p>
+</li>
+<li>
+<p>Ne jamais mettre ces infos dans le code ou GitHub.</p>
+</li>
+<li>
+<p>Exemple fichier <code inline="">.env</code> :</p>
+<pre><code>DB_HOST=localhost
+DB_USER=api_user
+DB_PASS=securepassword
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3>🐳 <strong>Déploiement avec Docker</strong></h3>
+<ol>
+<li>
+<p>Créer un <code inline="">Dockerfile</code>.</p>
+</li>
+<li>
+<p>Construire l’image (<code inline="">docker build</code>).</p>
+</li>
+<li>
+<p>Tester localement (<code inline="">docker run</code>).</p>
+</li>
+<li>
+<p>Pousser sur DockerHub (<code inline="">docker push</code>).</p>
+</li>
+<li>
+<p>Sur le VPS : <code inline="">docker pull</code> puis <code inline="">docker run</code>.</p>
+</li>
+</ol>
+<hr>
+<h3>🔁 <strong>Déploiement avec SCP (Angular)</strong></h3>
+<ol>
+<li>
+<p>Build de l’application (<code inline="">npm run build --prod</code> → dossier <code inline="">dist</code>).</p>
+</li>
+<li>
+<p>Transfert via <code inline="">scp</code> :</p>
+<pre><code class="language-bash">scp -r ./dist/my-app-name/* user@ip:/var/www/html
+</code></pre>
+</li>
+<li>
+<p>Doit être hébergé sur un serveur web (ex. Nginx).</p>
+</li>
+</ol>
+<hr>
+<h3>📌 En résumé</h3>
+<ul>
+<li>
+<p>Le <strong>déploiement</strong>, c’est plus qu’un simple upload : c’est un processus structuré.</p>
+</li>
+<li>
+<p>Il faut <strong>choisir la bonne stratégie, le bon environnement et le bon outil</strong>.</p>
+</li>
+<li>
+<p>Docker et SCP sont deux solutions courantes selon le type d’application.</p>
+</li>
+</ul>
+<hr>
+</body></html><!--EndFragment-->
+</body>
+</html>
