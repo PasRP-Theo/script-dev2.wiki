@@ -1,4 +1,4 @@
-# Résumé des notions abordées
+# Frontend
 
 ## 🔹 Frontend
 Le **Frontend** représente la partie visible d’un site ou d’une application web, avec laquelle les utilisateurs interagissent. Il comprend le HTML, le CSS et le JavaScript.
