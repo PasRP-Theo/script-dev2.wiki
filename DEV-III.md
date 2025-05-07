@@ -342,3 +342,100 @@ Outils couramment utilisés pour créer des maquettes et prototypes interactifs 
 - Structurer l’interface selon une approche **design system** pour assurer la cohérence globale
 
 ---
+# Résumé - Testing
+
+## 🔹 Qu’est-ce que le testing ?
+
+Le **testing** est l’ensemble des pratiques qui visent à vérifier que le code fonctionne comme prévu et à éviter les régressions lors des évolutions d’un projet.
+
+---
+
+## 🔹 Pyramid Testing
+
+Le **Pyramid Testing** est une stratégie qui recommande d’écrire :
+
+- Beaucoup de **tests unitaires**
+- Moins de **tests d’intégration**
+- Peu de **tests End-to-End**
+
+👉 Cela optimise la rapidité, la fiabilité et le coût du testing.
+
+---
+
+## 🔹 Types de tests
+
+Il existe une grande variété de tests, chacun ayant un objectif précis :
+
+- Tests unitaires
+- Tests d’intégration
+- Tests fonctionnels
+- Tests End-to-End (E2E)
+- Tests de performance
+- Tests de sécurité
+- Tests exploratoires
+- Tests manuels / automatisés
+
+---
+
+## 🔹 Boîte noire vs Boîte blanche
+
+- **Boîte noire** : Test sans connaissance du code source. On vérifie uniquement les entrées/sorties.
+- **Boîte blanche** : Test avec connaissance du code interne (structure, logique…).
+
+---
+
+## 🔹 Tests unitaires
+
+Les **tests unitaires** valident le bon fonctionnement d’une unité isolée de code (fonction, méthode…).
+
+---
+
+## 🔹 Tests d’intégration
+
+Les **tests d’intégration** vérifient que plusieurs composants interagissent correctement entre eux.
+
+---
+
+## 🔹 Doublures de test
+
+Outils simulant des parties du code dans un test :
+
+- **Mock** : Simule un objet avec des comportements spécifiques.
+- **Stub** : Fournit des réponses prédéfinies.
+- **Spy** : Enregistre l’utilisation faite d’une fonction (appel, arguments…).
+- **Fake** : Remplace une dépendance par une version simple mais fonctionnelle.
+
+---
+
+## 🔹 Tests End-to-End (E2E)
+
+Les **tests End-to-End** simulent un scénario utilisateur complet du début à la fin (ex : remplir un formulaire, valider une commande…).  
+👉 Utilisés pour tester toute l'application, de l’interface utilisateur jusqu’à la base de données.
+
+---
+
+## 🔹 TDD & BDD
+
+- **TDD (Test-Driven Development)** : On écrit d’abord les tests, puis le code pour les faire passer.
+- **BDD (Behavior-Driven Development)** : Variante centrée sur le comportement attendu, souvent en langage naturel (ex : `Given / When / Then`).
+
+---
+
+## 🔹 Outils de test
+
+Quelques outils et concepts utiles :
+
+- **Matchers** : Fonctions pour vérifier les valeurs attendues (ex : `expect(value).toBe(42)`)
+- **Jest** : Framework de test pour JavaScript
+- **Mocha/Chai** : Outils pour les tests unitaires JS
+- **Sinon.js** : Pour les mocks, stubs et spies
+- **Cypress / Playwright** : Pour les tests E2E
+
+---
+
+## 🔹 Code coverage
+
+La **couverture de code** mesure la part du code qui est exécutée par les tests.  
+👉 Plus le pourcentage est élevé, plus les tests couvrent le projet, mais cela ne garantit pas une qualité suffisante.
+
+---
