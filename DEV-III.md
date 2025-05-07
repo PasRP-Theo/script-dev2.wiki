@@ -158,3 +158,74 @@ Elles assurent la synchronisation entre le code et la base de données.
 
 ---
 
+# Résumé - Notions sur les API
+
+## 🔹 À quoi sert une API ?
+
+Une **API (Application Programming Interface)** permet à deux systèmes logiciels de communiquer entre eux.  
+Elle expose des fonctionnalités ou des données via des **points d’accès (endpoints)**.
+
+---
+
+## 🔹 Types d'API
+
+- **REST** : Le plus courant, basé sur le protocole HTTP et les méthodes standards (GET, POST, PUT, DELETE).
+- **GraphQL** : Permet aux clients de spécifier précisément les données qu’ils veulent.
+- **SOAP** : Plus ancien, basé sur XML et utilisé surtout dans des environnements d’entreprise.
+
+---
+
+## 🔹 Principes REST
+
+- Utilisation des **méthodes HTTP** : GET (lire), POST (créer), PUT/PATCH (modifier), DELETE (supprimer).
+- Utilisation de **statuts HTTP** pour indiquer le résultat (ex : 200, 201, 404, 500).
+- Structure des **endpoints** claire et hiérarchique (ex : `/users/123/posts`).
+- Architecture **stateless** (chaque requête est indépendante).
+
+---
+
+## 🔹 Routage dans une API
+
+Le **routage** permet d’associer des **URL** à des **fonctions** ou des **contrôleurs** qui gèrent les requêtes.  
+Chaque route utilise une **méthode HTTP** et peut renvoyer une **réponse** en JSON, XML, etc.
+
+---
+
+## 🔹 Middlewares
+
+Un **middleware** est une fonction qui s’exécute entre la réception d’une requête et l’envoi de la réponse.  
+Exemples :
+- Authentification
+- Logger (journalisation)
+- Validation des données
+- Gestion des erreurs
+
+---
+
+## 🔹 Gestion des erreurs dans une API
+
+Une API bien conçue doit :
+- Gérer les erreurs côté serveur
+- Retourner des **codes d’erreur explicites** (ex : 400, 401, 403, 500)
+- Fournir un message clair dans la réponse (`message`, `error`, etc.)
+
+---
+
+## 🔹 Documentation d’API
+
+La documentation permet aux développeurs de comprendre comment utiliser l’API :
+- Décrire les endpoints disponibles
+- Expliquer les paramètres, réponses, erreurs
+- Fournir des exemples de requêtes
+
+---
+
+## 🔹 Introduction à Swagger
+
+**Swagger** est un outil qui permet de :
+- Documenter automatiquement une API REST
+- Générer une interface utilisateur pour tester les endpoints
+- Créer un fichier standardisé (`OpenAPI`) pour décrire l’API
+
+---
+
