@@ -44,3 +44,58 @@ Il améliore les performances et la disponibilité d’un site.
 
 ---
 
+# Résumé - Notions Backend
+
+## 🔹 Qu’est-ce que le Backend ?
+Le **Backend** est la partie invisible d’un site ou d’une application web. Il gère la logique, les bases de données, les requêtes serveurs, la sécurité et la communication avec le frontend.
+
+---
+
+## 🔹 Framework vs Librairie
+
+- **Framework** : Fournit une structure complète avec des règles à suivre. Il impose un cadre (ex : Laravel, Django, Express).
+- **Librairie** : Outil spécifique pour résoudre un problème donné. On l’utilise librement dans le code (ex : jQuery, Lodash).
+
+---
+
+## 🔹 Technologies utilisées en Backend
+
+Quelques langages et outils courants :
+- **Langages** : PHP, Python, Java, JavaScript (Node.js), Ruby, Go.
+- **Bases de données** : MySQL, PostgreSQL, MongoDB.
+- **Serveurs** : Apache, Nginx.
+- **APIs** : REST, GraphQL.
+
+---
+
+## 🔹 Gestionnaire de paquet
+
+Un **gestionnaire de paquet** permet d’installer, de mettre à jour et de gérer les dépendances d’un projet.  
+**Exemples :**
+- `npm` pour Node.js
+- `pip` pour Python
+- `composer` pour PHP
+
+---
+
+## 🔹 Choix technologique
+
+Choisir une technologie dépend de plusieurs critères :
+- Objectifs du projet
+- Compétences de l’équipe
+- Écosystème et documentation
+- Scalabilité, performance, sécurité
+- Communauté et support
+
+---
+
+## 🔹 Stack
+
+Une **stack** est un ensemble de technologies utilisées ensemble pour développer une application.  
+**Exemples :**
+- **LAMP** : Linux, Apache, MySQL, PHP
+- **MERN** : MongoDB, Express, React, Node.js
+- **Django + PostgreSQL**
+
+---
+
