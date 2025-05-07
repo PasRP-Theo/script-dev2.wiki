@@ -564,3 +564,45 @@ DB_PASS=securepassword
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+Voici un résumé structuré du contenu des diapositives concernant GitHub Actions et DevOps :
+
+---
+
+**Développement Informatique III - Concepts DevOps via GitHub Actions**
+
+1. **Introduction à DevOps :**
+
+   * DevOps vise à améliorer la collaboration entre les équipes de développement et d'opérations.
+   * Objectifs : accélérer les déploiements, améliorer la fiabilité, et augmenter la rapidité de réponse aux changements.
+
+2. **Principes fondamentaux de DevOps :**
+
+   * **Automatisation** des processus de tests, déploiement, et surveillance.
+   * **Intégration Continue (CI)** : Automatisation de l'intégration du code et des tests à chaque modification.
+   * **Déploiement Continu (CD)** : Automatisation du déploiement pour des livraisons rapides et fiables.
+   * **Surveillance continue** des performances et réponse rapide aux incidents.
+
+3. **GitHub Actions :**
+
+   * Automatisation des workflows directement dans GitHub.
+   * **Workflows** : Séquences de tâches définies dans des fichiers YAML.
+   * **Actions** : Tâches individuelles qui composent un workflow.
+   * **Runners** : Serveurs qui exécutent les workflows.
+   * **Événements** : Déclencheurs comme les pushs, pull requests, etc.
+
+4. **Workflows GitHub Actions :**
+
+   * **Workflow de base** : Déclenchement sur chaque push ou pull request avec des actions comme l'installation de Node.js, l'exécution de tests, etc.
+   * **Workflow de tests** : Exécution de tests unitaires et d'intégration de manière automatisée.
+   * **Workflow de déploiement** : Automatisation du déploiement lors d'un push sur la branche `main`, y compris l'installation des dépendances et le déploiement sur un serveur de production.
+   * **Workflow de monitoring** : Vérification régulière de la santé de l'application, création d'une issue en cas d'échec.
+   * **Workflow de sécurité** : Exécution de scans de sécurité (ex. OWASP ZAP) à chaque push pour détecter les vulnérabilités.
+
+5. **Résumé :**
+
+   * Récapitulation des concepts DevOps et des différents workflows GitHub Actions.
+
+---
+
+Si tu as besoin de plus de détails ou d'explications supplémentaires sur certains points, fais-le moi savoir !
