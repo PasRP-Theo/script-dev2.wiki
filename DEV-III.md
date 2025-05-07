@@ -229,3 +229,105 @@ La documentation permet aux développeurs de comprendre comment utiliser l’API
 
 ---
 
+# Résumé - UX / UI & Design Web
+
+## 🔹 UX vs UI
+
+- **UX (User Experience)** : L’expérience globale vécue par un utilisateur lors de l’utilisation d’un produit ou service.
+- **UI (User Interface)** : L’aspect visuel et interactif de l’interface (boutons, couleurs, typographie, etc.).
+
+---
+
+## 🔹 Principes fondamentaux de l’UX
+
+- Comprendre les besoins des utilisateurs
+- Créer des parcours fluides et intuitifs
+- Tester et itérer en fonction des retours utilisateurs
+- Penser accessibilité, clarté et efficacité
+
+---
+
+## 🔹 Heuristiques de Nielsen
+
+10 règles d’utilisabilité comme :
+- Visibilité de l’état du système
+- Contrôle utilisateur et liberté
+- Cohérence et standards
+- Prévention des erreurs
+- Reconnaissance plutôt que mémorisation
+
+---
+
+## 🔹 Loi de Hick
+
+Plus il y a de choix, plus l'utilisateur met de temps à décider.  
+👉 Réduire le nombre d'options améliore la rapidité de décision.
+
+---
+
+## 🔹 UX Honeycomb (de Peter Morville)
+
+6 qualités d’une bonne expérience utilisateur :
+- **Useful**
+- **Usable**
+- **Desirable**
+- **Findable**
+- **Accessible**
+- **Credible**
+
+---
+
+## 🔹 Principes fondamentaux de l’UI
+
+- Hiérarchie visuelle
+- Alignement et espacement
+- Contraste
+- Cohérence des éléments
+- Feedback visuel (hover, clic…)
+
+---
+
+## 🔹 @media print
+
+Permet d’adapter le style d’une page web pour l’impression :
+```css
+@media print {
+  body {
+    color: black;
+    background: white;
+  }
+}
+🔹 @media queries
+Permettent d’adapter le design à différents écrans :
+
+css
+Copier
+Modifier
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+  }
+}
+🔹 CRAP (Design)
+Acronyme pour de bonnes pratiques de design :
+
+Contrast
+
+Repetition
+
+Alignment
+
+Proximity
+
+🔹 Outils de prototypage
+Figma
+
+Adobe XD
+Utilisés pour créer des maquettes interactives avant le développement.
+
+🔹 Décomposer une maquette en composants
+Identifier les éléments récurrents (boutons, cartes, en-têtes…)
+
+Isoler chaque composant avec ses propres styles/fonctionnalités
+
+Favoriser la réutilisabilité (approche “design system”)
