@@ -1,185 +1,131 @@
-# TP WoodyToys - High Throughput Guide Complet
+# TP WoodyToys - High Throughput Guide
 
-## 1. Préparation et Configuration Docker Hub
+## 1. Préparation initiale
 
-### Connexion à Docker Hub
+### Récupération du code source
 ```bash
-# Se connecter avec votre token
-docker login -u pasrptheoo
-# À l'invite du mot de passe, entrez : dckr_pat__qNuhqj21A4HFR2FlHMiKTYa3DY
+# Cloner le repository GitHub du service WoodyToys
+git clone [URL_DU_REPO_GITHUB]
+cd woodytoys-service
+
+# Examiner la structure des fichiers
+ls -la
+cat docker-compose.yml
 ```
 
-## 2. Découverte et Adaptation du Service Web
+### Analyse des flux de données
+Avant de commencer, documenter les flux :
+- **Frontend** → **API Flask** → **Base de données**
+- **Utilisateur** → **Frontend** (port 80/443)
+- **API** → **DB** (connexions internes)
 
-### Pourquoi la directive "build" ne convient pas pour Docker Swarm ?
+## 2. Adaptation du docker-compose.yml pour Docker Stack
 
-La directive `build` dans docker-compose.yml ne fonctionne pas avec Docker Swarm car :
-- **Swarm est distribué** : Les nœuds du swarm n'ont pas accès au contexte de build local
-- **Images pré-construites requises** : Swarm nécessite des images déjà construites et disponibles dans un registry
-- **Sécurité** : Évite l'exécution de builds sur les nœuds de production
+### Problème avec la directive `build`
+**Pourquoi `build` ne convient pas dans Docker Swarm :**
+- Docker Swarm exécute les conteneurs sur différents nœuds
+- La directive `build` nécessite le code source sur chaque nœud
+- Les images doivent être pré-construites et disponibles dans un registry
 
-### Docker Compose Initial (pour développement local)
-
+### Modification du docker-compose.yml
 ```yaml
-# docker-compose-dev.yml
 version: '3.8'
+
 services:
   frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-    
-  backend:
-    build: ./backend
-    ports:
-      - "5000:5000"
-    depends_on:
-      - database
-    environment:
-      - DATABASE_URL=postgresql://user:password@database:5432/woodytoys
-    
-  database:
-    image: postgres:13
-    environment:
-      POSTGRES_DB: woodytoys
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-    volumes:
-      - db_data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-
-volumes:
-  db_data:
-```
-
-### Script de Build et Push
-
-```bash
-#!/bin/bash
-# build_push.sh
-
-# Configuration
-DOCKER_USER="pasrptheoo"
-PROJECT_NAME="woodytoys"
-TAG="latest"
-
-# Build et push frontend
-echo "Building frontend..."
-docker build -t ${DOCKER_USER}/${PROJECT_NAME}-frontend:${TAG} ./frontend
-docker push ${DOCKER_USER}/${PROJECT_NAME}-frontend:${TAG}
-
-# Build et push backend
-echo "Building backend..."
-docker build -t ${DOCKER_USER}/${PROJECT_NAME}-backend:${TAG} ./backend
-docker push ${DOCKER_USER}/${PROJECT_NAME}-backend:${TAG}
-
-echo "All images pushed successfully!"
-```
-
-### Docker Compose pour Swarm
-
-```yaml
-# docker-compose-stack.yml
-version: '3.8'
-services:
-  frontend:
-    image: pasrptheoo/woodytoys-frontend:latest
-    ports:
-      - "3000:3000"
-    deploy:
-      replicas: 2
-      restart_policy:
-        condition: on-failure
-        delay: 5s
-        max_attempts: 3
-      placement:
-        constraints:
-          - node.role == worker
-    depends_on:
-      - backend
-    networks:
-      - woodytoys-network
-    
-  backend:
-    image: pasrptheoo/woodytoys-backend:latest
-    ports:
-      - "5000:5000"
-    deploy:
-      replicas: 3
-      restart_policy:
-        condition: on-failure
-        delay: 5s
-        max_attempts: 3
-      placement:
-        constraints:
-          - node.role == worker
-    depends_on:
-      - database
-    environment:
-      - DATABASE_URL=postgresql://user:password@database:5432/woodytoys
-    networks:
-      - woodytoys-network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-    
-  database:
-    image: postgres:13
-    environment:
-      POSTGRES_DB: woodytoys
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-    volumes:
-      - db_data:/var/lib/postgresql/data
+    image: votre-username/woodytoys-frontend:latest
     deploy:
       replicas: 1
-      restart_policy:
-        condition: on-failure
+    ports:
+      - "80:80"
+    networks:
+      - woodytoys-net
+
+  api:
+    image: votre-username/woodytoys-api:latest
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+    networks:
+      - woodytoys-net
+    environment:
+      - DB_HOST=database
+
+  database:
+    image: votre-username/woodytoys-db:latest
+    deploy:
+      replicas: 1
       placement:
         constraints:
           - node.role == manager
     networks:
-      - woodytoys-network
-
-volumes:
-  db_data:
+      - woodytoys-net
+    volumes:
+      - db-data:/var/lib/mysql
 
 networks:
-  woodytoys-network:
+  woodytoys-net:
     driver: overlay
+
+volumes:
+  db-data:
 ```
 
-## 3. Déploiement et Mesures de Performance
+## 3. Construction et publication des images
 
-### Déploiement sur Swarm
+### Script build_push.sh adapté
 ```bash
-# Déployer la stack
-docker stack deploy -c docker-compose-stack.yml woodytoys-l2-2
+#!/bin/bash
+
+# Variables
+DOCKER_USERNAME="votre-username"
+VERSION="latest"
+
+# Build et push du frontend
+docker build -t $DOCKER_USERNAME/woodytoys-frontend:$VERSION ./frontend
+docker push $DOCKER_USERNAME/woodytoys-frontend:$VERSION
+
+# Build et push de l'API
+docker build -t $DOCKER_USERNAME/woodytoys-api:$VERSION ./api
+docker push $DOCKER_USERNAME/woodytoys-api:$VERSION
+
+# Build et push de la DB
+docker build -t $DOCKER_USERNAME/woodytoys-db:$VERSION ./database
+docker push $DOCKER_USERNAME/woodytoys-db:$VERSION
+
+echo "Toutes les images ont été publiées sur Docker Hub"
+```
+
+### Commandes de déploiement
+```bash
+# Rendre le script exécutable
+chmod +x build_push.sh
+
+# Construire et publier les images
+./build_push.sh
+
+# Déployer sur le swarm
+docker stack deploy -c docker-compose.yml woodytoys
 
 # Vérifier le déploiement
-docker stack services woodytoys-l2-2
-docker stack ps woodytoys-l2-2
+docker stack services woodytoys
+docker service ls
 ```
 
-### Campagne de Mesures
+## 4. Tests de performance initiaux
+
+### Mesure des performances
 ```bash
-# Test de performance basique
+# Test simple de temps de réponse
 time wget -r http://votre-url-swarm
 
-# Test avec curl (plus détaillé)
+# Test plus détaillé avec curl
 curl -w "@curl-format.txt" -o /dev/null -s http://votre-url-swarm
 
-# Monitoring en temps réel
-watch docker service ls
-```
-
-Créez le fichier `curl-format.txt` :
-```
+# Créer le fichier curl-format.txt
+cat > curl-format.txt << EOF
      time_namelookup:  %{time_namelookup}\n
         time_connect:  %{time_connect}\n
      time_appconnect:  %{time_appconnect}\n
@@ -188,403 +134,249 @@ Créez le fichier `curl-format.txt` :
   time_starttransfer:  %{time_starttransfer}\n
                      ----------\n
           time_total:  %{time_total}\n
+EOF
+
+# Test de charge avec Apache Bench (si disponible)
+ab -n 100 -c 10 http://votre-url-swarm/
 ```
 
-### Mise à l'échelle dynamique
+## 5. Augmentation des réplicas
+
+### Mise à jour du nombre de réplicas
 ```bash
-# Augmenter les replicas sans arrêter le service
-docker service scale woodytoys-l2-2_backend=5
-docker service scale woodytoys-l2-2_frontend=4
+# Augmenter les réplicas de l'API (sans arrêter le service)
+docker service update --replicas 3 woodytoys_api
 
-# Vérifier la mise à l'échelle
-docker service ps woodytoys-l2-2_backend
+# Augmenter les réplicas du frontend
+docker service update --replicas 2 woodytoys_frontend
+
+# Vérifier les changements
+docker service ls
+docker stack services woodytoys
 ```
 
-## 4. Implémentation du Cache Redis
-
-### Ajout de Redis au docker-compose
-```yaml
-# Ajouter ce service à docker-compose-stack.yml
-  redis:
-    image: redis:7-alpine
-    deploy:
-      replicas: 1
-      restart_policy:
-        condition: on-failure
-      placement:
-        constraints:
-          - node.role == manager
-    networks:
-      - woodytoys-network
-    command: redis-server --appendonly yes
-    volumes:
-      - redis_data:/data
-
-# Ajouter aux volumes
-volumes:
-  db_data:
-  redis_data:
-```
-
-### Code Python pour le Cache (Backend Flask)
-
-```python
-# backend/cache.py
-import redis
-import json
-import functools
-from flask import current_app
-
-def get_redis_client():
-    return redis.Redis(host='redis', port=6379, db=0, decode_responses=True)
-
-def cache_aside(expiration=300):
-    """
-    Décorateur pour implémenter le pattern Cache Aside
-    """
-    def decorator(func):
-        @functools.wraps(func)
-        def wrapper(*args, **kwargs):
-            # Générer une clé unique basée sur la fonction et ses arguments
-            cache_key = f"{func.__name__}:{hash(str(args) + str(kwargs))}"
-            
-            r = get_redis_client()
-            
-            # Essayer de récupérer depuis le cache
-            cached_result = r.get(cache_key)
-            if cached_result:
-                current_app.logger.info(f"Cache HIT for {cache_key}")
-                return json.loads(cached_result)
-            
-            # Cache MISS - exécuter la fonction
-            current_app.logger.info(f"Cache MISS for {cache_key}")
-            result = func(*args, **kwargs)
-            
-            # Mettre en cache le résultat
-            r.setex(cache_key, expiration, json.dumps(result, default=str))
-            
-            return result
-        return wrapper
-    return decorator
-
-# Exemple d'utilisation dans votre API
-@app.route('/api/products')
-@cache_aside(expiration=60)  # Cache pendant 1 minute
-def get_products():
-    # Simulation d'une requête coûteuse
-    products = db.execute("SELECT * FROM products").fetchall()
-    return [dict(product) for product in products]
-```
-
-### Mise à jour du Backend avec Redis
-
-```python
-# backend/app.py (exemple d'intégration)
-from flask import Flask, jsonify
-import redis
-import time
-import psycopg2
-from cache import cache_aside, get_redis_client
-
-app = Flask(__name__)
-
-@app.route('/health')
-def health_check():
-    return jsonify({"status": "healthy"}), 200
-
-@app.route('/api/products')
-@cache_aside(expiration=60)
-def get_products():
-    # Simulation du throttling artificiel
-    time.sleep(0.5)  # Ne pas supprimer - limitation volontaire
-    
-    # Requête à la base de données
-    # ... votre logique métier ici
-    return {"products": ["toy1", "toy2", "toy3"]}
-
-@app.route('/api/cache/stats')
-def cache_stats():
-    """Endpoint pour monitorer les statistiques du cache"""
-    r = get_redis_client()
-    info = r.info()
-    return jsonify({
-        "keyspace_hits": info.get("keyspace_hits", 0),
-        "keyspace_misses": info.get("keyspace_misses", 0),
-        "used_memory": info.get("used_memory_human", "0B"),
-        "connected_clients": info.get("connected_clients", 0)
-    })
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
-```
-
-## 5. Configuration CDN avec GCore
-
-### Étapes de Configuration GCore
-
-1. **Inscription sur GCore** : Créez un compte sur https://gcore.com
-2. **Création d'un CDN Resource** :
-   - Origin : `http://votre-domaine-swarm`
-   - CNAME : `cdn-woodytoys.votre-domaine.com`
-
-3. **Configuration DNS** :
-```
-# Ajoutez ce CNAME à votre zone DNS
-cdn-woodytoys.l2-2.votre-domaine.com CNAME cl-xyz.gcdn.co
-```
-
-### Adaptation du Code HTML
-
-```html
-<!-- frontend/public/index.html -->
-<!DOCTYPE html>
-<html>
-<head>
-    <title>WoodyToys</title>
-    <!-- Ressources statiques via CDN -->
-    <link rel="stylesheet" href="https://cdn-woodytoys.l2-2.votre-domaine.com/css/style.css">
-    <script src="https://cdn-woodytoys.l2-2.votre-domaine.com/js/app.js"></script>
-</head>
-<body>
-    <!-- Contenu de votre application -->
-    <div id="app">
-        <img src="https://cdn-woodytoys.l2-2.votre-domaine.com/images/logo.png" alt="WoodyToys">
-    </div>
-</body>
-</html>
-```
-
-## 6. Tests de Performance et Optimisations
-
-### Script de Test Complet
-
+### Tests après augmentation des réplicas
 ```bash
-#!/bin/bash
-# performance_test.sh
+# Relancer les tests de performance
+time wget -r http://votre-url-swarm
+curl -w "@curl-format.txt" -o /dev/null -s http://votre-url-swarm
 
-URL="http://votre-swarm-url"
-RESULTS_DIR="./performance_results"
-mkdir -p $RESULTS_DIR
-
-echo "=== Test de Performance WoodyToys ==="
-date > $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-
-# Test sans cache
-echo "Test sans cache..." | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-for i in {1..10}; do
-    curl -w "%{time_total}\n" -o /dev/null -s $URL/api/products
-done | awk '{sum+=$1; n++} END {print "Temps moyen:", sum/n, "secondes"}' | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-
-# Test avec cache (après warmup)
-echo "Test avec cache..." | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-curl -s $URL/api/products > /dev/null  # Warmup
-for i in {1..10}; do
-    curl -w "%{time_total}\n" -o /dev/null -s $URL/api/products
-done | awk '{sum+=$1; n++} END {print "Temps moyen:", sum/n, "secondes"}' | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-
-# Test de charge avec ab (Apache Bench)
-echo "Test de charge concurrent..." | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
-ab -n 100 -c 10 $URL/ | tee -a $RESULTS_DIR/test_$(date +%Y%m%d_%H%M%S).log
+# Comparer avec les résultats précédents
 ```
 
-### Monitoring Avancé
+## 6. Améliorations Docker Swarm
 
-```bash
-# Monitoring des services
-docker service logs woodytoys-l2-2_backend
-docker service logs woodytoys-l2-2_redis
-
-# Stats détaillées
-docker stats $(docker ps -q --filter "label=com.docker.swarm.service.name=woodytoys-l2-2_backend")
-```
-
-## 7. Optimisations Avancées pour Docker Swarm
-
-### Health Checks Optimisés
-
+### Ajout de healthchecks pour l'API
 ```yaml
-# Dans le service backend
-healthcheck:
-  test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
-  interval: 15s
-  timeout: 5s
-  retries: 3
-  start_period: 30s
-```
-
-### Contraintes de Placement
-
-```yaml
-# Placement stratégique des services
-backend:
+# Dans docker-compose.yml, service api:
+api:
+  image: votre-username/woodytoys-api:latest
   deploy:
-    placement:
-      constraints:
-        - node.role == worker
-        - node.labels.performance == high
-      preferences:
-        - spread: node.labels.zone
+    replicas: 3
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 40s
+```
 
+### Contraintes de placement
+```yaml
+# Database sur un nœud spécifique
 database:
   deploy:
     placement:
       constraints:
-        - node.role == manager  # Base de données sur manager pour stabilité
-        - node.labels.storage == ssd
-```
+        - node.labels.database == true
 
-### Configuration de Load Balancing
-
-```yaml
-# Ajout d'un load balancer dédié
-nginx:
-  image: nginx:alpine
-  ports:
-    - "80:80"
-    - "443:443"
-  configs:
-    - source: nginx_config
-      target: /etc/nginx/nginx.conf
+# API sur les workers
+api:
   deploy:
-    replicas: 2
     placement:
       constraints:
-        - node.role == manager
-
-configs:
-  nginx_config:
-    external: true
+        - node.role == worker
 ```
-
-## 8. Solutions pour l'Optimisation de Base de Données
-
-### 1. Réplication Maître-Esclave (Read Replicas)
-
-**Description** : Configuration d'une base de données principale pour les écritures et de plusieurs répliques en lecture seule.
-
-**Avantages** :
-- Répartition de la charge de lecture
-- Amélioration des performances pour les requêtes SELECT
-- Haute disponibilité
-
-**Inconvénients** :
-- Complexité de configuration
-- Latence de réplication
-- Cohérence éventuelle des données
-
-**Configuration Docker** :
-```yaml
-db-master:
-  image: postgres:13
-  environment:
-    POSTGRES_REPLICATION_USER: replicator
-    POSTGRES_REPLICATION_PASSWORD: secret
-  command: |
-    postgres 
-    -c wal_level=replica 
-    -c max_wal_senders=3 
-    -c max_replication_slots=3
-
-db-slave:
-  image: postgres:13
-  environment:
-    PGUSER: postgres
-    POSTGRES_MASTER_SERVICE: db-master
-  command: |
-    bash -c "
-    pg_basebackup -h db-master -D /var/lib/postgresql/data -U replicator -v -P -W
-    postgres -c hot_standby=on"
-```
-
-### 2. Sharding Horizontal
-
-**Description** : Division des données en plusieurs bases selon une clé de partitionnement.
-
-**Avantages** :
-- Scalabilité horizontale infinie
-- Isolation des données
-- Performance améliorée pour les requêtes ciblées
-
-**Inconvénients** :
-- Complexité applicative
-- Requêtes cross-shard difficiles
-- Gestion des clés de partitionnement
-
-### 3. Connection Pooling
-
-**Configuration avec PgBouncer** :
-```yaml
-pgbouncer:
-  image: pgbouncer/pgbouncer:latest
-  environment:
-    DATABASES_HOST: database
-    DATABASES_PORT: 5432
-    DATABASES_USER: user
-    DATABASES_PASSWORD: password
-    DATABASES_DBNAME: woodytoys
-    POOL_MODE: transaction
-    MAX_CLIENT_CONN: 100
-    DEFAULT_POOL_SIZE: 20
-```
-
-## 9. Résultats Attendus et Documentation
-
-### Template de Documentation Wiki
-
-```markdown
-# Résultats des Tests de Performance WoodyToys
-
-## Configuration Initiale
-- **Replicas Backend** : 1
-- **Replicas Frontend** : 1  
-- **Cache** : Non activé
-- **CDN** : Non configuré
-
-### Métriques Initiales
-- Temps de réponse moyen : XXX ms
-- Throughput : XXX req/s
-- Taux d'erreur : XXX%
-
-## Après Scaling (Replicas)
-- **Replicas Backend** : 3
-- **Replicas Frontend** : 2
-
-### Métriques après Scaling
-- Temps de réponse moyen : XXX ms (-XX%)
-- Throughput : XXX req/s (+XX%)
-- Taux d'erreur : XXX%
-
-## Après Implémentation Cache Redis
-### Métriques avec Cache
-- Temps de réponse moyen : XXX ms (-XX%)
-- Cache Hit Ratio : XX%
-- Réduction charge DB : XX%
-
-## Après CDN
-### Métriques avec CDN
-- Temps de chargement ressources statiques : XXX ms (-XX%)
-- Bande passante économisée : XX%
-
-## Conclusions
-[Vos analyses et recommandations]
-```
-
-## 10. Commandes de Maintenance
 
 ```bash
-# Mise à jour de la stack
-docker stack deploy -c docker-compose-stack.yml woodytoys-l2-2
-
-# Scaling manuel
-docker service scale woodytoys-l2-2_backend=5
-
-# Nettoyage
-docker stack rm woodytoys-l2-2
-docker system prune -f
-
-# Logs et debugging
-docker service logs -f woodytoys-l2-2_backend
-docker service ps woodytoys-l2-2_backend --no-trunc
+# Ajouter un label à un nœud pour la DB
+docker node update --label-add database=true nom-du-noeud
 ```
 
-Ce guide complet vous permettra de réaliser l'ensemble du TP avec succès. N'oubliez pas de documenter chaque étape et vos observations dans votre wiki !
+## 7. Mise en place du cache Redis
+
+### Ajout de Redis au docker-compose.yml
+```yaml
+services:
+  redis:
+    image: redis:alpine
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+    networks:
+      - woodytoys-net
+```
+
+### Modification du code API Flask
+```python
+# Ajouter dans requirements.txt
+echo "redis" >> api/requirements.txt
+
+# Exemple de code pour l'API (à adapter selon votre structure)
+import redis
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+r = redis.Redis(host='redis', port=6379, db=0)
+
+@app.route('/api/products')
+def get_products():
+    # Vérifier le cache d'abord
+    cached_products = r.get('products')
+    
+    if cached_products:
+        return jsonify(eval(cached_products))  # Attention: utiliser json.loads en réalité
+    
+    # Si pas en cache, récupérer de la DB
+    products = fetch_from_database()
+    
+    # Mettre en cache pour 60 secondes
+    r.setex('products', 60, str(products))
+    
+    return jsonify(products)
+```
+
+### Redéploiement avec Redis
+```bash
+# Reconstruire l'image API avec Redis
+docker build -t votre-username/woodytoys-api:latest ./api
+docker push votre-username/woodytoys-api:latest
+
+# Mettre à jour la stack
+docker stack deploy -c docker-compose.yml woodytoys
+
+# Vérifier que Redis fonctionne
+docker service logs woodytoys_redis
+```
+
+## 8. Tests de performance avec cache
+
+```bash
+# Tests après implémentation du cache
+time wget -r http://votre-url-swarm
+
+# Test spécifique sur l'endpoint avec cache
+curl -w "@curl-format.txt" -o /dev/null -s http://votre-url-swarm/api/products
+
+# Test de la mise en cache (deux appels successifs)
+time curl http://votre-url-swarm/api/products
+time curl http://votre-url-swarm/api/products  # Devrait être plus rapide
+```
+
+## 9. Configuration CDN avec Gcore
+
+### Étapes sur Gcore
+1. Créer un compte sur gcore.com
+2. Ajouter votre domaine
+3. Configurer le CNAME pour les ressources statiques
+4. Obtenir l'URL du CDN
+
+### Modification du code HTML
+```html
+<!-- Remplacer les liens vers les ressources statiques -->
+<!-- Au lieu de : -->
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/app.js"></script>
+
+<!-- Utiliser : -->
+<link rel="stylesheet" href="https://votre-cdn-url.gcore.com/static/css/style.css">
+<script src="https://votre-cdn-url.gcore.com/static/js/app.js"></script>
+```
+
+### Configuration DNS
+```bash
+# Ajouter un enregistrement CNAME
+# static.votre-domaine.com CNAME votre-cdn-url.gcore.com
+```
+
+## 10. Tests finaux et documentation
+
+### Campagne de mesures complète
+```bash
+# Script de test automatisé
+cat > performance-test.sh << EOF
+#!/bin/bash
+echo "=== Test de performance WoodyToys ==="
+echo "Date: $(date)"
+echo ""
+
+echo "1. Test temps de réponse global:"
+time wget -q -O /dev/null http://votre-url-swarm
+
+echo ""
+echo "2. Test détaillé avec curl:"
+curl -w "@curl-format.txt" -o /dev/null -s http://votre-url-swarm
+
+echo ""
+echo "3. Test API avec cache:"
+time curl -s -o /dev/null http://votre-url-swarm/api/products
+
+echo ""
+echo "4. Test ressources statiques CDN:"
+time curl -s -o /dev/null https://votre-cdn-url.gcore.com/static/css/style.css
+EOF
+
+chmod +x performance-test.sh
+./performance-test.sh
+```
+
+## 11. Commandes de monitoring
+
+```bash
+# Surveiller les services
+watch docker service ls
+
+# Logs des services
+docker service logs -f woodytoys_api
+docker service logs -f woodytoys_frontend
+docker service logs -f woodytoys_redis
+
+# Statistiques des conteneurs
+docker stats
+
+# État du swarm
+docker node ls
+docker stack ps woodytoys
+```
+
+## 12. Nettoyage (si nécessaire)
+
+```bash
+# Supprimer la stack
+docker stack rm woodytoys
+
+# Nettoyer les images inutilisées
+docker system prune -f
+
+# Supprimer les volumes (attention aux données!)
+docker volume prune -f
+```
+
+## Points clés à documenter sur votre Wiki
+
+1. **Schéma des flux de données** avec les différents composants
+2. **Résultats des mesures de performance** avant/après chaque optimisation
+3. **Impact des réplicas** sur les performances
+4. **Efficacité du cache Redis** avec chiffres à l'appui
+5. **Amélioration apportée par le CDN** sur les ressources statiques
+6. **Solutions pour améliorer les performances DB** (réplication, sharding, index, etc.)
+
+## Solutions pour améliorer les performances DB
+
+- **Réplication Master-Slave** : lecture sur slaves, écriture sur master
+- **Sharding** : distribution des données sur plusieurs serveurs
+- **Index optimisés** : améliorer les requêtes SELECT
+- **Connection pooling** : réutiliser les connexions
+- **Cache de requêtes** : mise en cache au niveau DB
