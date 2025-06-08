@@ -1,4 +1,4 @@
-# Commandes pour la sécurisation du service mail
+# Commandes pour la sécurisation du service mail - L2-2
 
 ## 1. Mise en place du service mail
 
@@ -24,7 +24,8 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
 ```bash
 # Éditer le fichier compose.yaml
 nano compose.yaml
-# Modifier la ligne hostname: vers votre FQDN (ex: mail.lx-y.ephec-ti.be)
+# Modifier la ligne hostname: vers mail.l2-2.ephec-ti.be
+# Ajouter le nom du container: mailserver-l2-2
 
 # Éditer le fichier mailserver.env
 nano mailserver.env
@@ -34,10 +35,10 @@ nano mailserver.env
 ### 1.4 Génération des certificats TLS
 ```bash
 # Si pas encore de certificat pour ce nom d'hôte
-sudo certbot certonly --standalone -d mail.lx-y.ephec-ti.be
+sudo certbot certonly --standalone -d mail.l2-2.ephec-ti.be
 
 # Ou avec nginx si déjà configuré
-sudo certbot certonly --nginx -d mail.lx-y.ephec-ti.be
+sudo certbot certonly --nginx -d mail.l2-2.ephec-ti.be
 ```
 
 ### 1.5 Démarrage et configuration des utilisateurs
@@ -46,14 +47,14 @@ sudo certbot certonly --nginx -d mail.lx-y.ephec-ti.be
 docker compose up -d
 
 # Créer des utilisateurs (dans les 2 minutes après le démarrage)
-docker exec -ti <CONTAINER_NAME> setup email add user1@votre-domaine.com
-docker exec -ti <CONTAINER_NAME> setup email add user2@votre-domaine.com
+docker exec -ti mailserver-l2-2 setup email add user1@l2-2.ephec-ti.be
+docker exec -ti mailserver-l2-2 setup email add user2@l2-2.ephec-ti.be
 
 # Créer l'alias postmaster
-docker exec -ti <CONTAINER_NAME> setup alias add postmaster@votre-domaine.com user1@votre-domaine.com
+docker exec -ti mailserver-l2-2 setup alias add postmaster@l2-2.ephec-ti.be user1@l2-2.ephec-ti.be
 
 # Voir toutes les commandes disponibles
-docker exec -ti <CONTAINER_NAME> setup help
+docker exec -ti mailserver-l2-2 setup help
 ```
 
 ### 1.6 Vérification des ports
@@ -72,27 +73,27 @@ netstat -tlnp | grep docker
 # Puis envoyer/recevoir des mails pour analyser les ports utilisés
 
 # Vérifier les ports d'écoute du serveur
-docker exec -ti <CONTAINER_NAME> netstat -tlnp
+docker exec -ti mailserver-l2-2 netstat -tlnp
 ```
 
 ### 2.2 Authentification du domaine
 
 #### 2.2.1 Vérification MX-PTR-A
 Contactez M. Van den Schrieck pour configurer le PTR avec :
-- Nom souhaité : mail.lx-y.ephec-ti.be
-- IP du serveur
+- Nom souhaité : mail.l2-2.ephec-ti.be
+- IP du serveur : 54.36.181.95
 - Nom DNS actuel (vps-xxx.vps.ovh.net)
 
 #### 2.2.2 Configuration SPF
 ```bash
 # Ajouter ce record TXT dans votre zone DNS :
-votre-domaine.com.    IN TXT    "v=spf1 mx -all"
+l2-2.ephec-ti.be.    IN TXT    "v=spf1 mx -all"
 ```
 
 #### 2.2.3 Configuration DKIM
 ```bash
 # Générer les clés DKIM
-docker exec -it <CONTAINER_NAME> setup config dkim
+docker exec -it mailserver-l2-2 setup config dkim
 
 # Les clés seront dans le dossier config/dkim
 # Consulter le contenu du fichier mail.txt
@@ -106,7 +107,7 @@ docker compose up -d
 #### 2.2.4 Configuration DMARC
 ```bash
 # Ajouter ce record TXT dans votre zone DNS (exemple basique) :
-_dmarc.votre-domaine.com.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@votre-domaine.com"
+_dmarc.l2-2.ephec-ti.be.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@l2-2.ephec-ti.be"
 ```
 
 ### 2.3 Filtrage du spam
@@ -122,7 +123,7 @@ docker compose down
 docker compose up -d
 
 # Vérifier les logs
-docker logs <CONTAINER_NAME>
+docker logs mailserver-l2-2
 ```
 
 ## 3. Tests et vérifications
@@ -156,19 +157,19 @@ EOF
 ### 4.1 Vérification des logs
 ```bash
 # Voir les logs du container
-docker logs <CONTAINER_NAME>
+docker logs mailserver-l2-2
 
 # Suivre les logs en temps réel
-docker logs -f <CONTAINER_NAME>
+docker logs -f mailserver-l2-2
 
 # Logs spécifiques
-docker exec -ti <CONTAINER_NAME> tail -f /var/log/mail/mail.log
+docker exec -ti mailserver-l2-2 tail -f /var/log/mail/mail.log
 ```
 
 ### 4.2 Vérification de la configuration
 ```bash
 # Entrer dans le container
-docker exec -ti <CONTAINER_NAME> bash
+docker exec -ti mailserver-l2-2 bash
 
 # Explorer la structure
 ls -la /var/mail/
@@ -176,26 +177,26 @@ ls -la /etc/postfix/
 ls -la /etc/dovecot/
 
 # Vérifier la configuration Postfix
-docker exec -ti <CONTAINER_NAME> postconf -n
+docker exec -ti mailserver-l2-2 postconf -n
 
 # Vérifier la configuration Dovecot  
-docker exec -ti <CONTAINER_NAME> doveconf -n
+docker exec -ti mailserver-l2-2 doveconf -n
 ```
 
 ### 4.3 Tests de connectivité
 ```bash
 # Test SMTP
-telnet mail.lx-y.ephec-ti.be 25
-telnet mail.lx-y.ephec-ti.be 587
-telnet mail.lx-y.ephec-ti.be 465
+telnet mail.l2-2.ephec-ti.be 25
+telnet mail.l2-2.ephec-ti.be 587
+telnet mail.l2-2.ephec-ti.be 465
 
 # Test IMAP
-telnet mail.lx-y.ephec-ti.be 143
-telnet mail.lx-y.ephec-ti.be 993
+telnet mail.l2-2.ephec-ti.be 143
+telnet mail.l2-2.ephec-ti.be 993
 
 # Test avec openssl pour TLS
-openssl s_client -connect mail.lx-y.ephec-ti.be:465
-openssl s_client -connect mail.lx-y.ephec-ti.be:993
+openssl s_client -connect mail.l2-2.ephec-ti.be:465
+openssl s_client -connect mail.l2-2.ephec-ti.be:993
 ```
 
 ## 5. Sauvegarde et restauration
@@ -204,13 +205,24 @@ openssl s_client -connect mail.lx-y.ephec-ti.be:993
 tar -czf mail-backup-$(date +%Y%m%d).tar.gz compose.yaml mailserver.env config/
 
 # Sauvegarder les données
-docker exec <CONTAINER_NAME> tar -czf /tmp/maildata-backup.tar.gz /var/mail/
-docker cp <CONTAINER_NAME>:/tmp/maildata-backup.tar.gz ./
+docker exec mailserver-l2-2 tar -czf /tmp/maildata-backup.tar.gz /var/mail/
+docker cp mailserver-l2-2:/tmp/maildata-backup.tar.gz ./
+```
+
+## Modifications du fichier compose.yaml
+```yaml
+version: '3.8'
+services:
+  mailserver:
+    container_name: mailserver-l2-2
+    hostname: mail.l2-2.ephec-ti.be
+    # ... autres configurations
 ```
 
 ## Notes importantes :
-- Remplacez `<CONTAINER_NAME>` par le nom réel de votre container
-- Remplacez `votre-domaine.com` par votre domaine réel
-- Remplacez `lx-y` par vos identifiants réels
+- Nom du container : **mailserver-l2-2**
+- Domaine configuré : **l2-2.ephec-ti.be**
+- FQDN du serveur mail : **mail.l2-2.ephec-ti.be**
+- IP du serveur : **54.36.181.95**
 - Attendez la propagation DNS entre chaque étape (quelques minutes à quelques heures)
 - Testez chaque étape avant de passer à la suivante
