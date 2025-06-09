@@ -1,220 +1,285 @@
-# Commandes pour la sécurisation du service mail - L2-2
+# TP7 - Sécurisation du service mail - Commandes pour l2-2
 
-## 1. Mise en place du service mail
+## 1. Configuration DNS préalable
 
-### 1.1 Configuration DNS
-enregistrements dans la zone DNS :
+### 1.1 Records DNS à ajouter dans votre zone
 ```bash
-# Record MX
-ephec-ti.be.    IN MX 10 mail.l2-2.ephec-ti.be.
-
-# Record A pour le serveur mail
-mail.l2-2.ephec-ti.be.    IN A    54.36.181.95
+# Dans votre fichier de zone DNS, ajoutez :
+mail.l2-2.ephec-ti.be.    IN A     <IP_DE_VOTRE_VPS>
+l2-2.ephec-ti.be.         IN MX 10 mail.l2-2.ephec-ti.be.
 ```
 
-### 1.2 Récupération des fichiers
+### 1.2 Configuration du PTR
+Envoyez un mail à M. Van den Schrieck avec :
+- Nom souhaité : mail.l2-2.ephec-ti.be
+- IP de votre VPS
+- Nom DNS actuel (vps-<id>.vps.ovh.net)
+
+## 2. Installation et configuration du serveur mail
+
+### 2.1 Navigation vers le répertoire de travail
 ```bash
-# Téléchargement des fichiers de configuration
-DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master"
-wget "${DMS_GITHUB_URL}/compose.yaml"
-wget "${DMS_GITHUB_URL}/mailserver.env"
+# Aller dans le répertoire tp7 (déjà créé)
+cd ~/tp7
+
+# Vérifier la structure existante
+ls -la
 ```
 
-### 1.3 Configuration des fichiers
+### 2.2 Édition du fichier compose.yaml (déjà présent)
 ```bash
-# Éditer le fichier compose.yaml
+# Depuis le répertoire ~/tp7
 nano compose.yaml
-# Modifier la ligne hostname: vers mail.l2-2.ephec-ti.be
-# Ajouter le nom du container: mailserver-l2-2
+```
+Modifiez la ligne hostname :
+```yaml
+hostname: mail.l2-2.ephec-ti.be
+```
 
-# Éditer le fichier mailserver.env
+### 2.3 Édition du fichier mailserver.env (déjà présent)
+```bash
+# Depuis le répertoire ~/tp7
 nano mailserver.env
-# Changer SSL_TYPE=letsencrypt
+```
+Modifiez :
+```bash
+SSL_TYPE=letsencrypt
 ```
 
-### 1.4 Génération des certificats TLS
+### 2.4 Génération du certificat TLS
 ```bash
-# Si pas encore de certificat pour ce nom d'hôte
+# Si pas encore fait, installer certbot
+sudo apt update
+sudo apt install certbot
+
+# Générer le certificat pour le serveur mail
 sudo certbot certonly --standalone -d mail.l2-2.ephec-ti.be
-
-# Ou avec nginx si déjà configuré
-sudo certbot certonly --nginx -d mail.l2-2.ephec-ti.be
 ```
 
-### 1.5 Démarrage et configuration des utilisateurs
+### 2.5 Modification du compose.yaml pour les volumes
 ```bash
-# Démarrer le serveur mail
+nano compose.yaml
+```
+Ajoutez dans la section volumes :
+```yaml
+volumes:
+  - /etc/letsencrypt:/etc/letsencrypt:ro
+  - ./docker-data/dms/mail-data/:/var/mail/
+  - ./docker-data/dms/mail-state/:/var/mail-state/
+  - ./docker-data/dms/mail-logs/:/var/log/mail/
+  - ./docker-data/dms/config/:/tmp/docker-mailserver/
+```
+
+### 2.6 Vérification des répertoires docker-data (déjà créé)
+```bash
+# Vérifier la structure existante
+ls -la docker-data/
+
+# Si les sous-répertoires n'existent pas, les créer
+mkdir -p docker-data/dms/{mail-data,mail-state,mail-logs,config}
+```
+
+## 3. Démarrage et configuration du serveur
+
+### 3.1 Démarrage du serveur (depuis ~/tp7)
+```bash
+# S'assurer d'être dans le bon répertoire
+cd ~/tp7
+
+# Démarrer le serveur
 docker compose up -d
-
-# Créer des utilisateurs (dans les 2 minutes après le démarrage)
-docker exec -ti mailserver-l2-2 setup email add user1@l2-2.ephec-ti.be
-docker exec -ti mailserver-l2-2 setup email add user2@l2-2.ephec-ti.be
-
-# Créer l'alias postmaster
-docker exec -ti mailserver-l2-2 setup alias add postmaster@l2-2.ephec-ti.be user1@l2-2.ephec-ti.be
-
-# Voir toutes les commandes disponibles
-docker exec -ti mailserver-l2-2 setup help
 ```
 
-### 1.6 Vérification des ports
+### 3.2 Création des utilisateurs (à faire dans les 2 minutes après le démarrage)
 ```bash
+# Identifier le nom du conteneur
+docker ps
+
+# Créer les utilisateurs (remplacez le nom du conteneur si nécessaire)
+docker exec -it tp7-mailserver-1 setup email add user1@l2-2.ephec-ti.be
+docker exec -it tp7-mailserver-1 setup email add user2@l2-2.ephec-ti.be
+
+# Création de l'alias postmaster
+docker exec -it tp7-mailserver-1 setup alias add postmaster@l2-2.ephec-ti.be user1@l2-2.ephec-ti.be
+```
+
+### 3.3 Vérification du statut
+```bash
+# Voir les logs
+docker compose logs -f
+
 # Vérifier les ports ouverts
 docker ps
+netstat -tlpn | grep -E ':(25|465|587|993|143)'
+```
+
+## 4. Configuration SPF
+
+### 4.1 Ajout du record SPF dans votre zone DNS
+```bash
+# Dans votre fichier de zone DNS, ajoutez :
+l2-2.ephec-ti.be.    IN TXT "v=spf1 mx -all"
+```
+
+### 4.2 Rechargement de la zone DNS
+```bash
+# Si vous utilisez bind9
+sudo systemctl reload named
 # ou
-netstat -tlnp | grep docker
+sudo rndc reload
 ```
 
-## 2. Sécurisation du service mail
+## 5. Configuration DKIM
 
-### 2.1 Analyse du chiffrement TLS
+### 5.1 Génération des clés DKIM
 ```bash
-# Capturer le trafic avec Wireshark sur votre poste client
-# Puis envoyer/recevoir des mails pour analyser les ports utilisés
-
-# Vérifier les ports d'écoute du serveur
-docker exec -ti mailserver-l2-2 netstat -tlnp
+# Depuis ~/tp7
+docker exec -it tp7-mailserver-1 setup config dkim
 ```
 
-### 2.2 Authentification du domaine
-
-#### 2.2.1 Vérification MX-PTR-A
-Contactez M. Van den Schrieck pour configurer le PTR avec :
-- Nom souhaité : mail.l2-2.ephec-ti.be
-- IP du serveur : 54.36.181.95
-- Nom DNS actuel (vps-xxx.vps.ovh.net)
-
-#### 2.2.2 Configuration SPF
+### 5.2 Récupération de la clé publique
 ```bash
-# Ajouter ce record TXT dans votre zone DNS :
-l2-2.ephec-ti.be.    IN TXT    "v=spf1 mx -all"
+# Afficher le contenu du fichier mail.txt
+cat docker-data/dms/config/dkim/l2-2.ephec-ti.be/mail.txt
 ```
 
-#### 2.2.3 Configuration DKIM
+### 5.3 Ajout du record DKIM dans votre zone DNS
 ```bash
-# Générer les clés DKIM
-docker exec -it mailserver-l2-2 setup config dkim
+# Copiez le contenu du fichier mail.txt dans votre zone DNS
+# Le format sera quelque chose comme :
+mail._domainkey.l2-2.ephec-ti.be. IN TXT "v=DKIM1; h=sha256; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC..."
+```
 
-# Les clés seront dans le dossier config/dkim
-# Consulter le contenu du fichier mail.txt
-cat config/dkim/mail.txt
-
-# Redémarrer le serveur après avoir ajouté le record DNS
+### 5.4 Redémarrage du serveur
+```bash
 docker compose down
 docker compose up -d
 ```
 
-#### 2.2.4 Configuration DMARC
+## 6. Configuration DMARC
+
+### 6.1 Ajout du record DMARC dans votre zone DNS
 ```bash
-# Ajouter ce record TXT dans votre zone DNS (exemple basique) :
-_dmarc.l2-2.ephec-ti.be.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@l2-2.ephec-ti.be"
+# Dans votre fichier de zone DNS, ajoutez :
+_dmarc.l2-2.ephec-ti.be. IN TXT "v=DMARC1; p=quarantine; rua=mailto:postmaster@l2-2.ephec-ti.be; ruf=mailto:postmaster@l2-2.ephec-ti.be; fo=1"
 ```
 
-### 2.3 Filtrage du spam
+## 7. Activation de SpamAssassin
+
+### 7.1 Modification du fichier mailserver.env
 ```bash
-# Éditer le fichier mailserver.env
+# Depuis ~/tp7
 nano mailserver.env
-
-# Ajouter ou modifier cette ligne :
+```
+Ajoutez ou modifiez :
+```bash
 ENABLE_SPAMASSASSIN=1
+SPAMASSASSIN_SPAM_TO_INBOX=1
+SA_TAG=2.0
+SA_TAG2=6.31
+SA_KILL=10.0
+```
 
-# Redémarrer le serveur
+### 7.2 Redémarrage du serveur
+```bash
 docker compose down
 docker compose up -d
-
-# Vérifier les logs
-docker logs mailserver-l2-2
 ```
 
-## 3. Tests et vérifications
+## 8. Commandes de test et vérification
 
-### 3.1 Tests MXToolbox
-Utilisez les outils suivants sur https://mxtoolbox.com/ :
-- Test Email Server
-- SPF Record Lookup  
-- DKIM Lookup
+### 8.1 Vérification des configurations
+```bash
+# Tester SPF
+dig TXT l2-2.ephec-ti.be
+
+# Tester DKIM
+dig TXT mail._domainkey.l2-2.ephec-ti.be
+
+# Tester DMARC
+dig TXT _dmarc.l2-2.ephec-ti.be
+```
+
+### 8.2 Vérification des logs
+```bash
+# Depuis ~/tp7 - Logs du serveur mail
+docker compose logs mailserver
+
+# Logs en temps réel
+docker compose logs -f mailserver
+```
+
+### 8.3 Commandes utiles pour la gestion
+```bash
+# Lister les utilisateurs
+docker exec -it tp7-mailserver-1 setup email list
+
+# Changer le mot de passe d'un utilisateur
+docker exec -it tp7-mailserver-1 setup email update user1@l2-2.ephec-ti.be
+
+# Voir l'aide complète
+docker exec -it tp7-mailserver-1 setup help
+```
+
+## 9. Configuration client mail (Thunderbird)
+
+### 9.1 Paramètres de configuration
+- **Serveur entrant (IMAP)** : mail.l2-2.ephec-ti.be, port 993, SSL/TLS
+- **Serveur sortant (SMTP)** : mail.l2-2.ephec-ti.be, port 465, SSL/TLS
+- **Authentification** : Mot de passe normal
+
+## 10. Tests à effectuer
+
+### 10.1 Capture Wireshark
+```bash
+# Démarrer Wireshark avant d'envoyer/recevoir des mails
+# Analyser les ports utilisés (25, 465, 587 pour SMTP ; 143, 993 pour IMAP)
+```
+
+### 10.2 Sites de test recommandés
+- MXToolbox "Test Email Server"
+- DKIM Validator
+- SPF Record Lookup
 - DMARC Lookup
-- Email Health Check
 
-### 3.2 Test DKIM Validator
-https://www.mail-tester.com/ pour tester les emails.
+## 11. Commandes de dépannage
 
-### 3.3 Test anti-spam
+### 11.1 En cas de problème
 ```bash
-# Créer un fichier de test spam
-cat > test_spam.txt << 'EOF'
-Subject: Test SPAM
-XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
-FREE MONEY!!! CLICK HERE NOW!!!
-This is a test email to trigger spam filters.
-EOF
+# Depuis ~/tp7 - Arrêter et supprimer le conteneur
+docker compose down
 
-# Envoyer ce contenu par email pour tester le filtrage
+# Voir les logs détaillés
+docker compose logs mailserver
+
+# Vérifier la configuration
+docker exec -it tp7-mailserver-1 setup debug
+
+# Redémarrer complètement
+docker compose down
+docker compose up -d
 ```
 
-## 4. Commandes de diagnostic
-
-### 4.1 Vérification des logs
+### 11.2 Vérification des fichiers de configuration
 ```bash
-# Voir les logs du container
-docker logs mailserver-l2-2
+# Vérifier les permissions
+ls -la docker-data/dms/config/
+ls -la /etc/letsencrypt/live/mail.l2-2.ephec-ti.be/
 
-# Suivre les logs en temps réel
-docker logs -f mailserver-l2-2
-
-# Logs spécifiques
-docker exec -ti mailserver-l2-2 tail -f /var/log/mail/mail.log
+# Vérifier les certificats
+openssl x509 -in /etc/letsencrypt/live/mail.l2-2.ephec-ti.be/fullchain.pem -text -noout
 ```
 
-### 4.2 Vérification de la configuration
+## Notes importantes
+
+1. **Remplacez systématiquement** `l2-2` par votre véritable identifiant si différent
+2. **Sauvegardez vos configurations** avant toute modification
+3. **Attendez la propagation DNS** (peut prendre jusqu'à 24h)
+4. **Vérifiez les logs** après chaque étape
+5. **Testez progressivement** chaque fonctionnalité
+
+## Commande de test de spam (optionnel)
 ```bash
-# Entrer dans le container
-docker exec -ti mailserver-l2-2 bash
-
-# Explorer la structure
-ls -la /var/mail/
-ls -la /etc/postfix/
-ls -la /etc/dovecot/
-
-# Vérifier la configuration Postfix
-docker exec -ti mailserver-l2-2 postconf -n
-
-# Vérifier la configuration Dovecot  
-docker exec -ti mailserver-l2-2 doveconf -n
-```
-
-### 4.3 Tests de connectivité
-```bash
-# Test SMTP
-telnet mail.l2-2.ephec-ti.be 25
-telnet mail.l2-2.ephec-ti.be 587
-telnet mail.l2-2.ephec-ti.be 465
-
-# Test IMAP
-telnet mail.l2-2.ephec-ti.be 143
-telnet mail.l2-2.ephec-ti.be 993
-
-# Test avec openssl pour TLS
-openssl s_client -connect mail.l2-2.ephec-ti.be:465
-openssl s_client -connect mail.l2-2.ephec-ti.be:993
-```
-
-## 5. Sauvegarde et restauration
-```bash
-# Sauvegarder la configuration
-tar -czf mail-backup-$(date +%Y%m%d).tar.gz compose.yaml mailserver.env config/
-
-# Sauvegarder les données
-docker exec mailserver-l2-2 tar -czf /tmp/maildata-backup.tar.gz /var/mail/
-docker cp mailserver-l2-2:/tmp/maildata-backup.tar.gz ./
-```
-
-## Modifications du fichier compose.yaml
-```yaml
-version: '3.8'
-services:
-  mailserver:
-    container_name: mailserver-l2-2
-    hostname: mail.l2-2.ephec-ti.be
-    # ... autres configurations
+# Envoyez ce contenu dans un mail pour tester SpamAssassin :
+echo "XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X" | mail -s "Test SPAM" user1@l2-2.ephec-ti.be
 ```
