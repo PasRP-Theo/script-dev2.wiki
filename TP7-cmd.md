@@ -137,7 +137,7 @@ Utilisez les outils suivants sur https://mxtoolbox.com/ :
 - Email Health Check
 
 ### 3.2 Test DKIM Validator
-Rendez-vous sur https://www.mail-tester.com/ ou un équivalent pour tester vos emails.
+https://www.mail-tester.com/ pour tester les emails.
 
 ### 3.3 Test anti-spam
 ```bash
