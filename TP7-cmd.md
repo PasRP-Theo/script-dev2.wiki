@@ -14,7 +14,7 @@ mail.l2-2.ephec-ti.be.    IN A    54.36.181.95
 
 ### 1.2 Récupération des fichiers
 ```bash
-# Télécharger les fichiers de configuration
+# Téléchargement des fichiers de configuration
 DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master"
 wget "${DMS_GITHUB_URL}/compose.yaml"
 wget "${DMS_GITHUB_URL}/mailserver.env"
