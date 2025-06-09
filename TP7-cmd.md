@@ -218,11 +218,3 @@ services:
     hostname: mail.l2-2.ephec-ti.be
     # ... autres configurations
 ```
-
-## Notes importantes :
-- Nom du container : **mailserver-l2-2**
-- Domaine configuré : **l2-2.ephec-ti.be**
-- FQDN du serveur mail : **mail.l2-2.ephec-ti.be**
-- IP du serveur : **54.36.181.95**
-- Attendez la propagation DNS entre chaque étape (quelques minutes à quelques heures)
-- Testez chaque étape avant de passer à la suivante
