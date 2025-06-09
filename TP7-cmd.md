@@ -3,7 +3,7 @@
 ## 1. Mise en place du service mail
 
 ### 1.1 Configuration DNS
-Ajoutez ces enregistrements dans votre zone DNS :
+enregistrements dans la zone DNS :
 ```bash
 # Record MX
 ephec-ti.be.    IN MX 10 mail.l2-2.ephec-ti.be.
