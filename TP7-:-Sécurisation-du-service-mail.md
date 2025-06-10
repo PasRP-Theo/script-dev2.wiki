@@ -1,5 +1,8 @@
 # TP7 : Sécurisation du service mail
 
+# video
+https://studio.youtube.com/video/3OxphpXu99Q/edit
+
 ## Introduction
 
 Ce TP vise à mettre en place et sécuriser un service mail complet utilisant Docker Mailserver (DMS) avec authentification de domaine, chiffrement TLS et filtrage anti-spam.
