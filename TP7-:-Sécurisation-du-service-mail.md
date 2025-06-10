@@ -53,24 +53,6 @@ docker exec -ti mailserver setup email list
 * user2@l2-2.ephec-ti.be ( 0 / ~ ) [0%]
 ```
 
-### Procédure de validation
-
-#### Tests de connectivité
-```bash
-# Vérification des ports
-docker ps
-netstat -tlnp | grep docker
-
-# Tests SMTP
-telnet mail.l2-2.ephec-ti.be 25    # SMTP standard
-telnet mail.l2-2.ephec-ti.be 587   # SMTP avec STARTTLS
-telnet mail.l2-2.ephec-ti.be 465   # SMTPS (TLS implicite)
-
-# Tests IMAP
-telnet mail.l2-2.ephec-ti.be 143   # IMAP standard
-telnet mail.l2-2.ephec-ti.be 993   # IMAPS (TLS implicite)
-```
-
 #### Test avec client mail
 - Configuration d'un client mail (Thunderbird/Outlook)
 - Envoi et réception d'emails de test
