@@ -57,7 +57,72 @@ docker exec -ti mailserver setup email list
 - Configuration d'un client mail (Thunderbird/Outlook)
 - Envoi et réception d'emails de test
 - Vérification des logs : `docker logs mailserver`
-
+```
+theocle@anzeyimavps:/home/anzeyima/tp7$ swaks --to user2@l2-2.ephec-ti.be \
+      --from user1@l2-2.ephec-ti.be \
+      --server mail.l2-2.ephec-ti.be:587 \
+      --tls \
+      --auth \
+      --auth-user user1@l2-2.ephec-ti.be \
+      --auth-password user1
+=== Trying mail.l2-2.ephec-ti.be:587...
+=== Connected to mail.l2-2.ephec-ti.be.
+<-  220 mail.l2-2.ephec-ti.be ESMTP
+ -> EHLO anzeyimavps
+<-  250-mail.l2-2.ephec-ti.be
+<-  250-PIPELINING
+<-  250-SIZE 10240000
+<-  250-ETRN
+<-  250-STARTTLS
+<-  250-ENHANCEDSTATUSCODES
+<-  250-8BITMIME
+<-  250-DSN
+<-  250 CHUNKING
+ -> STARTTLS
+<-  220 2.0.0 Ready to start TLS
+=== TLS started with cipher TLSv1.3:TLS_AES_256_GCM_SHA384:256
+=== TLS no local certificate set
+=== TLS peer DN="/CN=mail.l2-2.ephec-ti.be"
+ ~> EHLO anzeyimavps
+<~  250-mail.l2-2.ephec-ti.be
+<~  250-PIPELINING
+<~  250-SIZE 10240000
+<~  250-ETRN
+<~  250-AUTH PLAIN LOGIN
+<~  250-AUTH=PLAIN LOGIN
+<~  250-ENHANCEDSTATUSCODES
+<~  250-8BITMIME
+<~  250-DSN
+<~  250 CHUNKING
+ ~> AUTH LOGIN
+<~  334 VXNlcm5hbWU6
+ ~> dXNlcjFAbDItMi5lcGhlYy10aS5iZQ==
+<~  334 UGFzc3dvcmQ6
+ ~> dXNlcjE=
+<~  235 2.7.0 Authentication successful
+ ~> MAIL FROM:<user1@l2-2.ephec-ti.be>
+<~  250 2.1.0 Ok
+ ~> RCPT TO:<user2@l2-2.ephec-ti.be>
+<~  250 2.1.5 Ok
+ ~> DATA
+<~  354 End data with <CR><LF>.<CR><LF>
+ ~> Date: Tue, 10 Jun 2025 07:10:43 +0000
+ ~> To: user2@l2-2.ephec-ti.be
+ ~> From: user1@l2-2.ephec-ti.be
+ ~> Subject: test Tue, 10 Jun 2025 07:10:43 +0000
+ ~> Message-Id: <20250610071043.594123@anzeyimavps>
+ ~> X-Mailer: swaks v20201014.0 jetmore.org/john/code/swaks/
+ ~>
+ ~> This is a test mailing
+ ~>
+ ~>
+ ~> .
+<~  250 2.0.0 Ok: queued as EF8618C6DF
+ ~> QUIT
+<~  221 2.0.0 Bye
+=== Connection closed with remote host.
+theocle@anzeyimavps:/home/anzeyima/tp7$
+```
 ### Première évaluation MXToolbox
 **Résultats attendus avant sécurisation :**
 - SPF Record : Absent
