@@ -41,6 +41,41 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
 sudo certbot certonly --standalone -d mail.l2-2.ephec-ti.be
 ```
 
+##  VAlidation sous domaine 
+```
+theocle@anzeyimavps:/home/anzeyima/tp7$ # Obtenir l'IP de votre serveur
+dig A mail.l2-2.ephec-ti.be
+# ou
+nslookup mail.l2-2.ephec-ti.be
+
+; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> A mail.l2-2.ephec-ti.be
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 44157
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;mail.l2-2.ephec-ti.be.         IN      A
+
+;; ANSWER SECTION:
+mail.l2-2.ephec-ti.be.  86400   IN      A       54.36.181.95
+
+;; Query time: 15 msec
+;; SERVER: 213.186.33.99#53(213.186.33.99) (UDP)
+;; WHEN: Tue Jun 10 07:51:19 UTC 2025
+;; MSG SIZE  rcvd: 66
+
+Server:         213.186.33.99
+Address:        213.186.33.99#53
+
+Non-authoritative answer:
+Name:   mail.l2-2.ephec-ti.be
+Address: 54.36.181.95
+
+theocle@anzeyimavps:/home/anzeyima/tp7$```
+
 #### 1.4 Démarrage et création des utilisateurs
 ```bash
 docker compose up -d
