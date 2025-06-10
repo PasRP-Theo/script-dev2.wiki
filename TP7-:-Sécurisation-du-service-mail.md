@@ -211,21 +211,7 @@ nslookup 54.36.181.95
 # Record TXT ajouté
 ephec-ti.be.    IN TXT    "v=spf1 mx -all"
 ```
-
-**Vérification :**
-```bash
-dig TXT ephec-ti.be
-nslookup -type=TXT ephec-ti.be
-```
-
-**Résultat MXToolbox :**
-- SPF Record trouvé
-- Syntaxe correcte
-- Politique stricte (-all)
-
-**Test d'envoi externe :**
-- Email envoyé vers Gmail/Yahoo
-- Headers reçus montrent : `Received-SPF: pass`
+![image](https://github.com/user-attachments/assets/acadda58-fcba-4bc6-bd3b-60a8f682e097)
 
 #### 2.2.3. DKIM
 
