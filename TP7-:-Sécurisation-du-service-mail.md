@@ -76,6 +76,108 @@ Address: 54.36.181.95
 
 theocle@anzeyimavps:/home/anzeyima/tp7$```
 
+## Validation TLS
+```
+theocle@anzeyimavps:/home/anzeyima/tp7$ openssl s_client -connect mail.l2-2.ephec-ti.be:587 -starttls smtp
+CONNECTED(00000003)
+depth=2 C = US, O = Internet Security Research Group, CN = ISRG Root X1
+verify return:1
+depth=1 C = US, O = Let's Encrypt, CN = E6
+verify return:1
+depth=0 CN = mail.l2-2.ephec-ti.be
+verify return:1
+---
+Certificate chain
+ 0 s:CN = mail.l2-2.ephec-ti.be
+   i:C = US, O = Let's Encrypt, CN = E6
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Jun  9 17:01:57 2025 GMT; NotAfter: Sep  7 17:01:56 2025 GMT
+ 1 s:C = US, O = Let's Encrypt, CN = E6
+   i:C = US, O = Internet Security Research Group, CN = ISRG Root X1
+   a:PKEY: id-ecPublicKey, 384 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Mar 13 00:00:00 2024 GMT; NotAfter: Mar 12 23:59:59 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDmDCCAx2gAwIBAgISBbYu0Gkjxt8o/hA/a6IUDfu9MAoGCCqGSM49BAMDMDIx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQswCQYDVQQDEwJF
+NjAeFw0yNTA2MDkxNzAxNTdaFw0yNTA5MDcxNzAxNTZaMCAxHjAcBgNVBAMTFW1h
+aWwubDItMi5lcGhlYy10aS5iZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHDN
+rnWhdWRBudVPROy9ZQOw4daG4mE8t1n+OFqBpe+Q7k0Z3hNPkKdnzXMOyDF8GxHH
+Lg1HaSyY82+vsAS9gNSjggIjMIICHzAOBgNVHQ8BAf8EBAMCB4AwHQYDVR0lBBYw
+FAYIKwYBBQUHAwEGCCsGAQUFBwMCMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFLzY
+ieyP6bJGXQIvWX57lv9NpHZ2MB8GA1UdIwQYMBaAFJMnRpgDqVFojpjWxEJI2yO/
+WJTSMDIGCCsGAQUFBwEBBCYwJDAiBggrBgEFBQcwAoYWaHR0cDovL2U2LmkubGVu
+Y3Iub3JnLzAgBgNVHREEGTAXghVtYWlsLmwyLTIuZXBoZWMtdGkuYmUwEwYDVR0g
+BAwwCjAIBgZngQwBAgEwLQYDVR0fBCYwJDAioCCgHoYcaHR0cDovL2U2LmMubGVu
+Y3Iub3JnLzYyLmNybDCCAQQGCisGAQQB1nkCBAIEgfUEgfIA8AB1AN3cyjSV1+EW
+BeeVMvrHn/g9HFDf2wA6FBJ2Ciysu8gqAAABl1XZz+AAAAQDAEYwRAIgLs/4kiS0
+vreOF0LcR/0vQ0i7KTP0V3hgKLNHJkjzRPwCIEHXA4Y8kQbFI8Ey9dMlL2u8CgaV
+osBrkT5DKpFOSIAdAHcApELFBklgYVSPD9TqnPt6LSZFTYepfy/fRVn2J086hFQA
+AAGXVdnXewAABAMASDBGAiEAl70qGdFm5Aj/rEFOeuqSWWCOZdbUKffOMwj7KpxK
+TmwCIQCLRY5Y/X5pP+2gOusGUgzGPxIvE5EgtukRa6mJDvB8CTAKBggqhkjOPQQD
+AwNpADBmAjEA6mukyhWIFLnCql4yD5GjQlCiUtIHnobqRlSlla9CxIvXpdn0oRnF
+I0+K4gLvf3oRAjEAsjpMncbhRqq0uBsoh+T3pyBDN0FoBcGtfgEggfSCx7PfHCv6
+xS5ZSplESuPuNUiH
+-----END CERTIFICATE-----
+subject=CN = mail.l2-2.ephec-ti.be
+issuer=C = US, O = Let's Encrypt, CN = E6
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 2627 bytes and written 440 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+250 CHUNKING
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: F911F4F031C867281D25EDEFB3229D5CA3A1AEFFDB108E4D4E4540FDC8407AEB
+    Session-ID-ctx:
+    Resumption PSK: 9BCB0BA042BB80C4BAD33C502433FCF2E0C657B4EBE5FC37A5EF60D89598FE4C2A1EC46EB157858EF3276E23FE31D752
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - 8a a9 ee 7f 18 a4 15 ed-de 25 6c 10 24 8a 83 67   .........%l.$..g
+    0010 - ef c5 1b 79 4d 2d 86 d1-2c 5d 32 69 22 5b 57 5f   ...yM-..,]2i"[W_
+    0020 - 42 a9 f5 8b d4 eb 28 84-74 1c bd ec fb 2a 2e 4d   B.....(.t....*.M
+    0030 - de 48 22 f7 6e d8 df 6c-92 31 97 27 e8 bb fa de   .H".n..l.1.'....
+    0040 - bd e1 64 78 86 de 36 81-b3 64 cb b1 ab 81 a1 0a   ..dx..6..d......
+    0050 - 7b 21 e2 df 3e 9b 8b 47-8d 7f 36 2c fe 3f d1 50   {!..>..G..6,.?.P
+    0060 - 35 1f 33 c6 1f e5 83 17-b7 27 d0 aa 98 6f 4a ea   5.3......'...oJ.
+    0070 - d8 6a da 3f 36 39 a7 49-e6 0e 0b 75 c9 0a 6a 7c   .j.?69.I...u..j|
+    0080 - 17 90 87 f4 19 87 07 cb-c8 c5 83 de 4e 28 71 03   ............N(q.
+    0090 - 6d 49 27 1d a4 69 ed 88-dc 91 7d 70 7b e3 b5 ac   mI'..i....}p{...
+    00a0 - 7c cd d2 89 3b b6 3e fc-19 db 5d dc 89 2b 49 93   |...;.>...]..+I.
+    00b0 - 93 1d bd 35 b8 9a bf 20-5b 80 03 f4 11 3c 7f 3d   ...5... [....<.=
+    00c0 - a5 07 94 38 a7 a6 04 7e-54 78 84 15 2e 37 3c 9b   ...8...~Tx...7<.
+
+    Start Time: 1749541954
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+```
+
+
 #### 1.4 Démarrage et création des utilisateurs
 ```bash
 docker compose up -d
