@@ -46,9 +46,11 @@ sudo certbot certonly --standalone -d mail.l2-2.ephec-ti.be
 docker compose up -d
 
 # Création des utilisateurs (dans les 2 minutes suivant le démarrage)
-docker exec -ti mailserver setup email add user1@ephec-ti.be
-docker exec -ti mailserver setup email add user2@ephec-ti.be
-docker exec -ti mailserver setup alias add postmaster@ephec-ti.be user1@ephec-ti.be
+docker exec -ti mailserver setup email list
+* user1@l2-2.ephec-ti.be ( 0 / ~ ) [0%]
+    [ aliases -> postmaster@l2-2.ephec-ti.be ]
+
+* user2@l2-2.ephec-ti.be ( 0 / ~ ) [0%]
 ```
 
 ### Procédure de validation
