@@ -42,6 +42,7 @@ sudo certbot certonly --standalone -d mail.l2-2.ephec-ti.be
 ```
 
 ##  VAlidation sous domaine 
+
 ```
 theocle@anzeyimavps:/home/anzeyima/tp7$ # Obtenir l'IP de votre serveur
 dig A mail.l2-2.ephec-ti.be
@@ -74,7 +75,8 @@ Non-authoritative answer:
 Name:   mail.l2-2.ephec-ti.be
 Address: 54.36.181.95
 
-theocle@anzeyimavps:/home/anzeyima/tp7$```
+theocle@anzeyimavps:/home/anzeyima/tp7$
+```
 
 ## Validation TLS
 ```
