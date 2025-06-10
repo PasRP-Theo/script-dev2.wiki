@@ -258,9 +258,7 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ephec-ti.be;
 ```
 
 **Résultat DKIM Validator :**
-- DKIM signature valid
-- Public key found in DNS
-- Signature verification successful
+![image](https://github.com/user-attachments/assets/c6160799-6db3-49d1-9520-b9c2b0031e36)
 
 #### 2.2.4. DMARC
 
@@ -269,16 +267,7 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ephec-ti.be;
 # Record TXT ajouté
 _dmarc.ephec-ti.be.    IN TXT    "v=DMARC1; p=quarantine; rua=mailto:postmaster@ephec-ti.be"
 ```
-
-**Résultat MXToolbox :**
-- DMARC Record trouvé
-- Politique : quarantine
-- Rapports activés vers postmaster
-
-**Optimisations suggérées :**
-- Passer DMARC en politique `p=reject`
-- Améliorer la réputation IP par usage régulier
-- Optimiser le contenu des emails
+![image](https://github.com/user-attachments/assets/c97c51c5-cb25-4997-96dd-393e9a351d6a)
 
 ### 2.3. Filtrage du spam
 
