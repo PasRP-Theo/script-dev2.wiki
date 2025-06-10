@@ -496,43 +496,9 @@ nano mailserver.env
 # Ajout de la ligne :
 ENABLE_SPAMASSASSIN=1
 
-# Redémarrage
-docker compose down
-docker compose up -d
-```
-
-**Vérification :**
-```bash
-docker logs mailserver | grep -i spam
-```
-
 #### Validation avec email valide
 
-**Test :**
-```bash
-# Email normal envoyé
-Subject: Test normal
-Content: Bonjour, ceci est un test de mail normal.
-```
-
-**Résultat attendu :**
-```
-X-Spam-Status: No, score=-0.1 required=5.0
-X-Spam-Score: -0.1
-```
-
 #### Validation avec email suspect
-
-**Test GTUBE :**
-```bash
-cat > test_spam.txt << 'EOF'
-Subject: Test SPAM
-
-XJS*C4JDBQADN1.NSBN3*2IDNEN*GTUBE-STANDARD-ANTI-UBE-TEST-EMAIL*C.34X
-FREE MONEY!!! CLICK HERE NOW!!!
-This is a test email to trigger spam filters.
-EOF
-```
 
 ##Mail log
 ```
@@ -556,5 +522,3 @@ X-Spam-Status: Yes, score=1000.0 required=5.0
 X-Spam-Flag: YES
 X-Spam-Level: **************************************************
 ```
-
-**Action :** Email marqué comme spam et déplacé vers le dossier Junk.
